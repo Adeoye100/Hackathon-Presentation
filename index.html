@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Somma Study Partner: Product Presentation</title>
+<meta name="description" content="Somma Study Partner: Active Recall, Fact-Checked Mock Exams, and Study Analytics.">
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var paramTheme = params.get('theme');
+    var savedTheme = (paramTheme === 'light' || paramTheme === 'dark') ? paramTheme : localStorage.getItem('somma-deck-theme');
+    var theme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
+  } catch (error) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.style.colorScheme = 'dark';
+  }
+})();
+</script>
+
+<!-- Preload critical offline fonts and hero poster -->
+<link rel="preload" href="./ClashDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./ascii-magic-poster.webp" as="image" fetchpriority="high">
+<link rel="preload" href="./Somma-logo.webp" as="image">
+
+<style>
+/* LOCAL FONTS FOR 100% OFFLINE PRESENTATION */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('./ClashDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./Poppins-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('./Poppins-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+
+/* ELEYA DESIGN SYSTEM & STRICT RESET */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+picture {
+  display: contents;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-color: #000000;
+  --surface-elevated: #050505;
+  --surface-deep: #080808;
+  --surface-open: #0b0b0b;
+  --surface-hover: #0d0d0d;
+  --surface-overlay: rgba(0, 0, 0, 0.86);
+  --nav-bg: rgba(0, 0, 0, 0.90);
+  --modal-backdrop: rgba(0, 0, 0, 0.94);
+  --hover-bg: rgba(255, 255, 255, 0.03);
+  --hover-strong: rgba(255, 255, 255, 0.11);
+  --active-bg: rgba(255, 255, 255, 0.08);
+  --progress-track: rgba(255, 255, 255, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --text-primary: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.62);
+  --text-dim: rgba(255, 255, 255, 0.36);
+  --border-color: rgba(255, 255, 255, 0.14);
+  --border-bright: rgba(255, 255, 255, 0.44);
+  --accent-pass: #10b981;
+  --accent-fail: #ef4444;
+  --font-header: 'Clash Display', 'Poppins', system-ui, sans-serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-color: #f5f3ee;
+  --surface-elevated: #ffffff;
+  --surface-deep: #ece8df;
+  --surface-open: #e8e3d8;
+  --surface-hover: #e3ded3;
+  --surface-overlay: rgba(245, 243, 238, 0.94);
+  --nav-bg: rgba(245, 243, 238, 0.96);
+  --modal-backdrop: rgba(245, 243, 238, 0.96);
+  --hover-bg: rgba(17, 17, 17, 0.04);
+  --hover-strong: rgba(17, 17, 17, 0.10);
+  --active-bg: rgba(17, 17, 17, 0.08);
+  --progress-track: rgba(17, 17, 17, 0.18);
+  --grid-line: rgba(17, 17, 17, 0.055);
+  --text-primary: #111111;
+  --text-muted: rgba(17, 17, 17, 0.72);
+  --text-dim: rgba(17, 17, 17, 0.52);
+  --border-color: rgba(17, 17, 17, 0.22);
+  --border-bright: rgba(17, 17, 17, 0.54);
+  --accent-pass: #059669;
+  --accent-fail: #dc2626;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.f-clash {
+  font-family: var(--font-header);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.f-poppins {
+  font-family: var(--font-body);
+}
+
+.f-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* VIEWPORT PIN & HORIZONTAL TRACK */
+#track-wrap {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-color);
+  cursor: grab;
+}
+
+#track {
+  display: flex;
+  width: max-content;
+  height: 100dvh;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.panel {
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-color);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(64px, 7vh, 84px) clamp(28px, 5vw, 72px) clamp(74px, 8vh, 92px);
+  isolation: isolate;
+}
+
+.panel:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: 100vw 100dvh;
+}
+
+.panel-surface-deep {
+  background: var(--surface-deep);
+}
+
+.panel-container {
+  width: 100%;
+  max-width: 1120px;
+  max-height: calc(100dvh - 148px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.panel-container::-webkit-scrollbar { display: none; }
+
+/* GRID LAYOUTS */
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: clamp(24px, 4vw, 48px);
+  width: 100%;
+  align-items: center;
+}
+
+.grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.4vw, 20px);
+  width: 100%;
+}
+
+.grid-4col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.2vw, 18px);
+  width: 100%;
+}
+
+/* ELEYA CARDS & TYPOGRAPHY */
+.eleya-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  padding: clamp(16px, 2vw, 24px);
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+.eleya-card:hover {
+  border-color: var(--border-bright);
+  background: var(--hover-bg);
+}
+
+.section-tag {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: clamp(8px, 1.2vh, 16px);
+  display: block;
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: clamp(30px, 4.1vw, 52px);
+  line-height: 1.06;
+  color: var(--text-primary);
+  margin-bottom: clamp(12px, 1.8vh, 22px);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.section-desc {
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 540px;
+}
+
+/* GRID OVERLAY */
+.grid-lines-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* HERO ASCII BACKDROP (DARK & LIGHT) */
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.hero-backdrop img,
+.hero-backdrop video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-backdrop-dark {
+  opacity: 1;
+  visibility: visible;
+}
+.hero-backdrop-dark img,
+.hero-backdrop-dark video {
+  opacity: 0.78;
+  filter: brightness(1.55) contrast(1.22);
+}
+.hero-backdrop-dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.62) 100%),
+              linear-gradient(180deg, rgba(0,0,0,0.32) 0%, transparent 58%, rgba(0,0,0,0.68) 100%);
+}
+.hero-backdrop-light {
+  opacity: 0;
+  visibility: hidden;
+}
+.hero-backdrop-light img,
+.hero-backdrop-light video {
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  filter: contrast(1.15) brightness(0.98);
+}
+.hero-backdrop-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, transparent 25%, rgba(245,243,238,0.4) 90%),
+              linear-gradient(180deg, rgba(245,243,238,0.18) 0%, transparent 50%, rgba(245,243,238,0.6) 100%);
+}
+:root[data-theme="light"] .hero-backdrop-dark {
+  opacity: 0;
+  visibility: hidden;
+}
+:root[data-theme="light"] .hero-backdrop-light {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* TOP BAR */
+#top-bar {
+  position: fixed;
+  top: 20px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+#top-bar * { pointer-events: auto; }
+
+.brand-mark {
+  font-family: var(--font-header);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent-pass);
+  display: inline-block;
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-overlay);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--border-bright);
+  background: var(--hover-strong);
+  outline: none;
+}
+
+.theme-toggle-glyph {
+  width: 12px;
+  height: 12px;
+  border: 1px solid currentColor;
+  position: relative;
+  flex: 0 0 12px;
+}
+.theme-toggle-glyph::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  bottom: 2px;
+  width: 3px;
+  background: currentColor;
+}
+:root[data-theme="light"] .theme-toggle-glyph::after {
+  left: 2px;
+  right: auto;
+}
+
+.status-pill {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+  padding: 6px 14px;
+  background: var(--surface-overlay);
+}
+
+/* HERO LOGO CARDS */
+.hero-logos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.hero-logo-row {
+  display: flex;
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.hero-logo-card {
+  width: clamp(148px, 15.5vw, 204px);
+  height: clamp(148px, 15.5vw, 204px);
+  aspect-ratio: 1 / 1;
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 1.8vw, 24px);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+  text-decoration: none;
+}
+.hero-logo-card:hover {
+  background: var(--hover-strong);
+  border-color: var(--border-bright);
+}
+.hero-logo-card img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+.hero-logo-card:hover img {
+  transform: scale(1.05);
+}
+.hero-logo-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 8px;
+  transition: color 0.22s ease;
+}
+.hero-logo-card:hover .hero-logo-label {
+  color: var(--text-primary);
+}
+
+/* Theme-aware Somma logo swap */
+.logo-for-light { display: none; }
+:root[data-theme="light"] .logo-for-dark { display: none; }
+:root[data-theme="light"] .logo-for-light { display: block; }
+
+/* BOTTOM HUD NAVIGATION */
+#bottom-nav {
+  position: fixed;
+  bottom: 20px;
+  left: 32px;
+  right: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-color);
+  padding: 10px 18px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 6px 11px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nav-btn:hover,
+.nav-btn.active {
+  color: var(--text-primary);
+  border-color: var(--border-bright);
+  background: var(--active-bg);
+}
+
+.nav-counter {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+#progress-track {
+  width: 96px;
+  height: 2px;
+  background: var(--progress-track);
+  position: relative;
+  overflow: hidden;
+}
+#progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: var(--text-primary);
+  will-change: transform;
+}
+
+/* QR BLOCK & LIGHTBOX MODAL */
+.qr-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--border-color);
+  padding: 14px 16px;
+  background: var(--surface-elevated);
+}
+.qr-block.qr-clickable {
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+.qr-block.qr-clickable:hover,
+.qr-block.qr-clickable:focus-visible {
+  border-color: var(--border-bright);
+  background: var(--surface-hover);
+  outline: none;
+}
+.qr-box {
+  width: 96px;
+  height: 96px;
+  background: #ffffff !important;
+  color: #000000 !important;
+  padding: 6px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.qr-block.qr-clickable:hover .qr-box {
+  outline: 2px solid var(--text-primary);
+}
+.qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.qr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+.qr-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.qr-url {
+  font-size: 12px;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+.qr-enlarge-notation {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.18s ease;
+}
+.qr-block.qr-clickable:hover .qr-enlarge-notation {
+  color: var(--text-primary);
+}
+
+.qr-modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 999999;
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.qr-modal-overlay.active {
+  display: flex !important;
+}
+.qr-modal-content {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-bright);
+  padding: 36px 40px;
+  max-width: 94vw;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.qr-modal-img {
+  width: 420px;
+  height: 420px;
+  max-width: 78vw;
+  max-height: 60vh;
+  background: #ffffff !important;
+  padding: 18px;
+  object-fit: contain;
+}
+.qr-modal-caption {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-align: center;
+  font-weight: 600;
+}
+.qr-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 22px;
+  line-height: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.qr-modal-close:hover {
+  border-color: var(--text-primary);
+  background: var(--hover-strong);
+}
+
+/* WORKFLOW & KANBAN PIPELINE (PANEL 03) */
+.workflow-method {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.detail-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+.detail-value {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border-color);
+  border: 1px solid var(--border-color);
+}
+.kanban-col {
+  background: var(--bg-color);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.kanban-step {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.kanban-title {
+  font-family: var(--font-header);
+  font-size: 17px;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.kanban-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  padding: 11px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* FEATURE CARDS (PANEL 04) */
+.feature-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.feature-index {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.feature-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-primary);
+  opacity: 0.85;
+}
+.feature-title {
+  font-size: 16px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+.feature-copy {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.58;
+}
+
+/* INTERACTIVE PRODUCT PREVIEW TABS (PANEL 05) */
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.preview-tab-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.preview-tab-btn:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+.preview-tab-btn.is-active {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-color);
+}
+
+.preview-window {
+  border: 1px solid var(--border-bright);
+  background: var(--surface-elevated);
+  width: 100%;
+}
+.preview-window-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--surface-deep);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.preview-pane {
+  display: none;
+  padding: 20px;
+  flex-direction: column;
+  gap: 12px;
+}
+.preview-pane.is-active {
+  display: flex;
+}
+
+/* RESULT ACCENT CARDS (GREEN / RED BORDER & ICON ACCENTS) */
+.result-demo-card {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.result-demo-card.is-correct {
+  border-left: 3px solid var(--accent-pass);
+}
+.result-demo-card.is-wrong {
+  border-left: 3px solid var(--accent-fail);
+}
+.result-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.status-badge-pass {
+  color: var(--accent-pass);
+  border: 1px solid var(--accent-pass);
+  padding: 2px 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.status-badge-fail {
+  color: var(--accent-fail);
+  border: 1px solid var(--accent-fail);
+  padding: 2px 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.ref-link-pill {
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ref-link-pill a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* RADIAL METRICS & STACK (PANEL 06) */
+.radial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.radial-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.radial-wrapper {
+  width: 66px;
+  height: 66px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.radial-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.radial-bg {
+  fill: none;
+  stroke: var(--progress-track);
+  stroke-width: 2.6;
+}
+.radial-progress {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2.6;
+}
+.radial-value {
+  position: absolute;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.radial-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.stack-layer {
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stack-layer-name {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  font-weight: 600;
+  min-width: 128px;
+}
+.stack-layer-tech {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* ACCORDION (PANEL 07) */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+}
+.acc-item {
+  border-bottom: 1px solid var(--border-color);
+}
+.acc-trigger {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 4px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: color 0.18s ease;
+}
+.acc-trigger:hover {
+  color: var(--text-primary);
+}
+.acc-num {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+}
+.acc-title {
+  flex-grow: 1;
+  font-size: 15px;
+  font-weight: 600;
+}
+.acc-arrow {
+  font-size: 18px;
+  color: var(--text-dim);
+  width: 22px;
+  text-align: center;
+}
+.acc-body {
+  padding: 0 24px 18px 34px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.68;
+}
+
+/* MINI GRAPHS */
+.pie-progress {
+  stroke-dasharray: 87.96;
+  stroke-dashoffset: 20;
+}
+.kb-bar {
+  transform-origin: bottom;
+}
+
+/* INITIAL REVEAL STATE FOR NON-HERO PANELS */
+.panel:not(:first-child) .gsap-hidden {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+/* RESPONSIVE BREAKPOINTS */
+@media (max-width: 900px) {
+  .grid-2col {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .grid-3col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-logos-container {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  #top-bar {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+  }
+  .brand-mark { font-size: 11px; }
+  .status-pill { display: none; }
+  #bottom-nav {
+    bottom: 10px;
+    left: 12px;
+    right: 12px;
+    padding: 8px 12px;
+  }
+  .panel {
+    padding: 54px 16px 68px;
+  }
+  .panel-container {
+    justify-content: flex-start;
+    padding-top: 6px;
+    padding-bottom: 20px;
+  }
+  .grid-3col,
+  .grid-4col {
+    grid-template-columns: 1fr;
+  }
+  .hero-logo-card {
+    width: 124px;
+    height: 124px;
+  }
+  .stack-layer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .stack-layer-tech {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .panel:not(:first-child) .gsap-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BRAND BAR -->
+<header id="top-bar">
+  <div class="brand-mark f-clash">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span>SOMMA · PRODUCT DECK</span>
+  </div>
+  <div class="top-bar-actions">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light projection theme" title="Toggle light or dark projection theme (Key: T)">
+      <span class="theme-toggle-glyph" aria-hidden="true"></span>
+      <span id="theme-toggle-label">LIGHT</span>
+    </button>
+    <div class="status-pill f-poppins">[LIVE BETA] VERCEL + RENDER</div>
+  </div>
+</header>
+
+<!-- HORIZONTAL VIEWPORT TRACK -->
+<main id="track-wrap">
+<div id="track">
+
+  <!-- ===================================================
+       PANEL 01: HERO / PRODUCT INTRODUCTION
+  ==================================================== -->
+  <section class="panel" id="panel-01" data-index="0" data-nav="01 HERO">
+    <div class="hero-backdrop hero-backdrop-dark" aria-hidden="true">
+      <video id="hero-video-dark" autoplay loop muted playsinline preload="metadata" poster="ascii-magic-poster.webp">
+        <source src="ascii-magic-9.webm" type="video/webm">
+        <source src="ascii-magic-9.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-backdrop hero-backdrop-light" aria-hidden="true">
+      <video id="hero-video-light" loop muted playsinline preload="none" poster="ascii-magic-white-poster.webp">
+        <source src="ascii-magic-white.webm" type="video/webm">
+        <source src="ascii-magic-white.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="grid-lines-overlay"></div>
+
+    <div class="panel-container">
+      <div class="grid-2col">
+        <div style="text-align: left; max-width: 580px;">
+          <span class="section-tag">NACOS PRODUCT PRESENTATION · STUDY PARTNER</span>
+          <h1 class="section-title f-clash">
+            Turn Raw Notes Into Timed Mock Exams.
+          </h1>
+          <p class="section-desc" style="margin-bottom: 26px;">
+            Somma converts lecture PDFs, scanned hand-outs, and study notes into <b>fact-checked practice papers</b> with rubric grading, verified citations, and weak-topic analytics.
+          </p>
+
+          <div style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 14px; border: 1px solid var(--border-color); padding: 10px 18px; background: var(--surface-overlay);">
+            <span style="font-size: 11px; letter-spacing: 0.14em; color: var(--text-primary); text-transform: uppercase;">Adeoye Emmanuel Opeyemi · ~13 Months Build</span>
+          </div>
+        </div>
+
+        <div class="hero-logos-container">
+          <div class="hero-logo-row">
+            <a class="hero-logo-card" href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer" title="Open Somma Live Web App">
+              <img class="logo-for-dark" src="Somma-logo.webp" alt="Somma Logo" width="512" height="522" loading="eager" decoding="async">
+              <img class="logo-for-light" src="Somma-logo-white.webp" alt="Somma Logo" width="512" height="522" loading="eager" decoding="async">
+              <span class="hero-logo-label">SOMMA APP</span>
+            </a>
+            <div class="hero-logo-card">
+              <img src="Nacos.webp" alt="NACOS Logo" width="500" height="500" loading="eager" decoding="async">
+              <span class="hero-logo-label">NACOS</span>
+            </div>
+          </div>
+
+          <div class="qr-block qr-clickable" data-qr-src="qr-somma-live.svg" data-qr-title="Somma Live Beta Application" data-qr-url="https://soma-study-partner.vercel.app" role="button" tabindex="0" title="Click to enlarge QR code" style="width: 100%; max-width: 428px;">
+            <div class="qr-box">
+              <img src="qr-somma-live.svg" alt="QR code for Somma Live Beta" width="96" height="96" loading="eager" decoding="async">
+            </div>
+            <div class="qr-meta">
+              <span class="qr-label">SCAN TO TRY SOMMA LIVE</span>
+              <span class="qr-url">https://soma-study-partner.vercel.app</span>
+              <span class="qr-enlarge-notation">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                <span>[CLICK TO ENLARGE]</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PANEL 02: THE PROBLEM SOLVED
+  ==================================================== -->
+  <section class="panel" id="panel-02" data-index="1" data-nav="02 PROBLEM">
+    <div class="grid-lines-overlay"></div>
+
+    <div class="panel-container">
+      <span class="section-tag gsap-hidden">02 | PROBLEM STATEMENT</span>
+
+      <div class="grid-2col">
+        <div class="gsap-hidden">
+          <h2 class="section-title f-clash">Rereading Feels Safe. Exams Test Recall.</h2>
+          <p class="section-desc" style="margin-bottom: 22px;">
+            Most students prepare by reading slides over and over. Without a countdown clock or closed-book questions, page familiarity feels like mastery until exam day exposes the gaps.
+          </p>
+
+          <div style="border-left: 2px solid var(--text-primary); padding-left: 16px; margin-top: 16px;">
+            <div style="font-size: 10px; letter-spacing: 0.16em; color: var(--text-dim); text-transform: uppercase; font-weight: 600;">What Somma Fixes</div>
+            <div style="font-size: 13.5px; color: var(--text-primary); margin-top: 6px; line-height: 1.6;">
+              Replaces passive reading with timed retrieval practice built directly from the student's own course material.
+            </div>
+          </div>
+        </div>
+
+        <div class="gsap-hidden" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="eleya-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span class="f-clash" style="font-size: 16px;">Passive Slide Reading</span>
+              <span class="f-mono" style="font-size: 10px; color: var(--accent-fail);">[GAP 01]</span>
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55;">
+              Zero time pressure and zero written retrieval. Students only discover weak topics inside the exam hall.
+            </p>
+          </div>
+
+          <div class="eleya-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span class="f-clash" style="font-size: 16px;">Unverified AI Quizzes</span>
+              <span class="f-mono" style="font-size: 10px; color: var(--accent-fail);">[GAP 02]</span>
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55;">
+              Generic chat prompts guess when notes are brief and rarely cite verifiable academic references.
+            </p>
+          </div>
+
+          <div class="eleya-card" style="border-left: 3px solid var(--accent-pass);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span class="f-clash" style="font-size: 16px;">Somma Active Recall Loop</span>
+              <span class="f-mono" style="font-size: 10px; color: var(--accent-pass);">[SOLVED]</span>
+            </div>
+            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55;">
+              Extracts text from 50 MB documents, verifies claims against web and academic sources, times the sitting, and grades every answer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PANEL 03: HOW TO USE / PRODUCT FLOW
+  ==================================================== -->
+  <section class="panel panel-surface-deep" id="panel-03" data-index="2" data-nav="03 FLOW">
+    <div class="panel-container">
+      <div class="grid-2col">
+        <div class="gsap-hidden">
+          <span class="section-tag">03 | PRODUCT WORKFLOW</span>
+          <h2 class="section-title f-clash">Four Steps From File To Score.</h2>
+          <p class="section-desc" style="margin-bottom: 22px;">
+            Upload a document once. Somma caches the original file in your browser and stores a compressed text replica so repeat exams start in seconds.
+          </p>
+
+          <div class="workflow-method">
+            <div>
+              <span class="detail-label">Material Capacity</span>
+              <span class="detail-value">Up to 50 MB (.pdf, scanned OCR, .docx, .txt, .md, images)</span>
+            </div>
+            <svg width="30" height="30" viewBox="0 0 32 32" style="transform: rotate(-90deg); flex-shrink: 0;" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" fill="none" stroke="var(--progress-track)" stroke-width="3.5"></circle>
+              <circle class="pie-progress" cx="16" cy="16" r="14" fill="none" stroke="var(--text-primary)" stroke-width="3.5"></circle>
+            </svg>
+          </div>
+
+          <div class="workflow-method">
+            <div>
+              <span class="detail-label">Hybrid Persistence</span>
+              <span class="detail-value">Browser IndexedDB vault + gzip PostgreSQL replica</span>
+            </div>
+            <div style="display: flex; gap: 3px; align-items: flex-end; height: 22px; flex-shrink: 0;" aria-hidden="true">
+              <div class="kb-bar" style="width: 4px; height: 10px; background: var(--text-dim);"></div>
+              <div class="kb-bar" style="width: 4px; height: 18px; background: var(--text-muted);"></div>
+              <div class="kb-bar" style="width: 4px; height: 14px; background: var(--text-muted);"></div>
+              <div class="kb-bar" style="width: 4px; height: 22px; background: var(--text-primary);"></div>
+            </div>
+          </div>
+
+          <div class="workflow-method" style="border-bottom: none;">
+            <div>
+              <span class="detail-label">Fair Quota Guard</span>
+              <span class="detail-value">3 exams per day per verified Clerk account</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gsap-hidden">
+          <div class="kanban-board">
+            <div class="kanban-col">
+              <span class="kanban-step">STEP 01</span>
+              <div class="kanban-title">Upload</div>
+              <div class="kanban-card">Drop lecture PDF, Word doc, notes, or phone photo.</div>
+              <div class="kanban-card">Poppler, Gemini Vision, and Tesseract run OCR on scans.</div>
+            </div>
+
+            <div class="kanban-col">
+              <span class="kanban-step">STEP 02</span>
+              <div class="kanban-title">Configure</div>
+              <div class="kanban-card">Pick Objective, Theory, or Mixed format and question count.</div>
+              <div class="kanban-card">Fact-checker grounds claims before showing questions.</div>
+            </div>
+
+            <div class="kanban-col">
+              <span class="kanban-step">STEP 03</span>
+              <div class="kanban-title">Sit Exam</div>
+              <div class="kanban-card">Answer against a live countdown clock.</div>
+              <div class="kanban-card">Focus Room timer keeps study sessions distraction-free.</div>
+            </div>
+
+            <div class="kanban-col">
+              <span class="kanban-step">STEP 04</span>
+              <div class="kanban-title">Review</div>
+              <div class="kanban-card">Green and red card borders highlight right and wrong answers.</div>
+              <div class="kanban-card">Open source links and export the report.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PANEL 04: 6 CORE PRODUCT FEATURES
+  ==================================================== -->
+  <section class="panel" id="panel-04" data-index="3" data-nav="04 FEATURES">
+    <div class="grid-lines-overlay"></div>
+
+    <div class="panel-container">
+      <span class="section-tag gsap-hidden">04 | SIX CORE CAPABILITIES</span>
+      <h2 class="section-title f-clash gsap-hidden" style="margin-bottom: 20px;">Built For Real Coursework.</h2>
+
+      <div class="grid-3col gsap-hidden">
+        <article class="eleya-card">
+          <div class="feature-head">
+            <span class="feature-index">01 / UPLOAD &amp; OCR</span>
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <polyline points="9 15 12 12 15 15"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-title f-clash">50 MB Document &amp; Scan OCR</h3>
+          <p class="feature-copy">Extracts clean text from digital PDFs, scanned PDFs, DOCX, Markdown, TXT, and camera photos with magic-byte file validation.</p>
+        </article>
+
+        <article class="eleya-card">
+          <div class="feature-head">
+            <span class="feature-index">02 / HYBRID VAULT</span>
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title f-clash">Local Vault + Cloud Replica</h3>
+          <p class="feature-copy">Stores heavy files locally in browser IndexedDB while syncing a gzip-compressed text replica to Supabase for cross-session reuse.</p>
+        </article>
+
+        <article class="eleya-card">
+          <div class="feature-head">
+            <span class="feature-index">03 / EXAM ENGINE</span>
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="feature-title f-clash">Dual-Mode AI Generation</h3>
+          <p class="feature-copy">Switches between strict full-note grounding and syllabus-outline expansion with automatic multi-key, multi-model OpenRouter failover.</p>
+        </article>
+
+        <article class="eleya-card">
+          <div class="feature-head">
+            <span class="feature-index">04 / VERIFICATION</span>
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <polyline points="8 11 10.5 13.5 14.5 9.5"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-title f-clash">Fact-Checking &amp; Citations</h3>
+          <p class="feature-copy">Cross-checks generated questions against Wikipedia, OpenAlex, Tavily, or Brave and attaches clickable source links to every answer.</p>
+        </article>
+
+        <article class="eleya-card">
+          <div class="feature-head">
+            <span class="feature-index">05 / GRADING &amp; STATS</span>
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-title f-clash">Accent Grading &amp; Analytics</h3>
+          <p class="feature-copy">Evaluates objective and written answers against server-held keys, marking results with green or red border accents and live score charts.</p>
+        </article>
+
+        <article class="eleya-card">
+          <div class="feature-head">
+            <span class="feature-index">06 / HABIT LOOP</span>
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-title f-clash">Focus Room &amp; Daily Prompts</h3>
+          <p class="feature-copy">Includes a persistent study timer, a pinned Knowledge Vault, and post-login onboarding for warm, non-generic daily practice reminders.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PANEL 05: INTERACTIVE PRODUCT INTERFACE PREVIEW
+  ==================================================== -->
+  <section class="panel" id="panel-05" data-index="4" data-nav="05 INTERFACE">
+    <div class="grid-lines-overlay"></div>
+
+    <div class="panel-container">
+      <span class="section-tag gsap-hidden">05 | LIVE INTERFACE WALKTHROUGH</span>
+
+      <div class="grid-2col" style="align-items: start;">
+        <div class="gsap-hidden">
+          <h2 class="section-title f-clash">Clean Signals. Zero Visual Clutter.</h2>
+          <p class="section-desc">
+            Every screen strips away noise so students focus on the question, the clock, and clear post-exam corrections. Click each state below to inspect the live product UI pattern.
+          </p>
+
+          <div class="preview-tabs" role="tablist" aria-label="Somma interface preview states">
+            <button type="button" class="preview-tab-btn is-active" role="tab" aria-selected="true" data-preview-target="pane-grading">[ 01 GRADED REVIEW ]</button>
+            <button type="button" class="preview-tab-btn" role="tab" aria-selected="false" data-preview-target="pane-studio">[ 02 EXAM STUDIO ]</button>
+            <button type="button" class="preview-tab-btn" role="tab" aria-selected="false" data-preview-target="pane-reminder">[ 03 DAILY REMINDER ]</button>
+          </div>
+
+          <div class="eleya-card" style="margin-top: 16px; border-left: 2px solid var(--text-primary);">
+            <div style="font-size: 10px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 4px; font-weight: 600;">Design Restraint</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55;">
+              Result cards stay neutral on the surface and place green or red accents strictly on the border line and status icon for effortless reading.
+            </div>
+          </div>
+        </div>
+
+        <div class="gsap-hidden">
+          <div class="preview-window">
+            <div class="preview-window-bar">
+              <span>SOMMA_WEB_CLIENT // VERCEL</span>
+              <span id="preview-state-label">[STATE: FACT-CHECKED RESULTS]</span>
+            </div>
+
+            <!-- PANE 1: GRADED REVIEW -->
+            <div class="preview-pane is-active" id="pane-grading">
+              <div class="result-demo-card is-correct">
+                <div class="result-row">
+                  <div style="font-size: 13px; color: var(--text-primary); font-weight: 600;">
+                    Q1. Which asymptotic bound describes binary search lookup on a sorted array?
+                  </div>
+                  <span class="status-badge-pass">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span>CORRECT</span>
+                  </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">
+                  Your answer: <b>O(log n)</b> · Halves the search interval on each comparison.
+                </div>
+                <div class="ref-link-pill">
+                  <span>[VERIFIED SOURCE] OpenAlex / Wikipedia</span>
+                  <a href="https://en.wikipedia.org/wiki/Binary_search" target="_blank" rel="noopener noreferrer">Binary search reference</a>
+                </div>
+              </div>
+
+              <div class="result-demo-card is-wrong">
+                <div class="result-row">
+                  <div style="font-size: 13px; color: var(--text-primary); font-weight: 600;">
+                    Q2. In a min-heap array starting at index 0, where is the left child of node i?
+                  </div>
+                  <span class="status-badge-fail">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    <span>MISSED</span>
+                  </span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);">
+                  Selected: 2i · Expected: <b>2i + 1</b> (index 2i applies only to 1-indexed heaps).
+                </div>
+                <div class="ref-link-pill">
+                  <span>[VERIFIED SOURCE] Wikipedia Computer Science</span>
+                  <a href="https://en.wikipedia.org/wiki/Binary_heap" target="_blank" rel="noopener noreferrer">Binary heap indexing</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE 2: EXAM STUDIO -->
+            <div class="preview-pane" id="pane-studio">
+              <div class="eleya-card" style="background: var(--bg-color);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span style="font-size: 12.5px; font-weight: 600;">CSC_301_Data_Structures.pdf</span>
+                  <span class="f-mono" style="font-size: 10px; color: var(--accent-pass);">[30.7 MB · CACHED]</span>
+                </div>
+                <div style="font-size: 11.5px; color: var(--text-muted);">
+                  Browser Vault: Full binary stored · Cloud Replica: 2.4 KB gzipped text synced.
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                <div class="eleya-card" style="padding: 12px; background: var(--bg-color);">
+                  <span class="detail-label">FORMAT</span>
+                  <span style="font-size: 12.5px; font-weight: 600;">Mixed Paper</span>
+                </div>
+                <div class="eleya-card" style="padding: 12px; background: var(--bg-color);">
+                  <span class="detail-label">DURATION</span>
+                  <span style="font-size: 12.5px; font-weight: 600;">15 Minutes</span>
+                </div>
+                <div class="eleya-card" style="padding: 12px; background: var(--bg-color);">
+                  <span class="detail-label">GROUNDING</span>
+                  <span style="font-size: 12.5px; font-weight: 600; color: var(--accent-pass);">Fact-Checked</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANE 3: DAILY REMINDER ONBOARDING -->
+            <div class="preview-pane" id="pane-reminder">
+              <div class="eleya-card" style="background: var(--bg-color);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                  <span class="detail-label" style="margin: 0;">DAILY PRACTICE SLOT</span>
+                  <span class="f-mono" style="font-size: 11px; color: var(--text-primary);">19:30 LOCAL</span>
+                </div>
+                <p style="font-size: 13px; color: var(--text-primary); line-height: 1.6; margin-bottom: 10px;">
+                  "Got 15 quiet minutes tonight? Run one quick paper from your notes on Somma and close the tab knowing what stuck."
+                </p>
+                <div style="font-size: 11px; color: var(--text-dim);">
+                  Saved per Clerk user in Supabase + local browser schedule. Editable anytime.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PANEL 06: SYSTEM ARCHITECTURE & TECH STACK
+  ==================================================== -->
+  <section class="panel panel-surface-deep" id="panel-06" data-index="5" data-nav="06 STACK">
+    <div class="panel-container">
+      <span class="section-tag gsap-hidden">06 | PRODUCTION ARCHITECTURE &amp; STACK</span>
+
+      <div class="grid-2col" style="align-items: start;">
+        <div class="gsap-hidden">
+          <h2 class="section-title f-clash">Split Edge Frontend &amp; Docker API.</h2>
+          <p class="section-desc" style="margin-bottom: 16px;">
+            The React client ships on Vercel while heavy OCR binaries, magic-byte file guards, and multi-model AI orchestration run inside a hardened Node 22 Docker container on Render.
+          </p>
+
+          <div class="radial-grid" id="arch-radials">
+            <div class="radial-card">
+              <div class="radial-wrapper" data-pct="100">
+                <svg class="radial-svg" viewBox="0 0 36 36">
+                  <circle class="radial-bg" cx="18" cy="18" r="16"></circle>
+                  <circle class="radial-progress" cx="18" cy="18" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"></circle>
+                </svg>
+                <span class="radial-value">158</span>
+              </div>
+              <span class="radial-label">Tests Passing</span>
+            </div>
+
+            <div class="radial-card">
+              <div class="radial-wrapper" data-pct="100">
+                <svg class="radial-svg" viewBox="0 0 36 36">
+                  <circle class="radial-bg" cx="18" cy="18" r="16"></circle>
+                  <circle class="radial-progress" cx="18" cy="18" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"></circle>
+                </svg>
+                <span class="radial-value">0</span>
+              </div>
+              <span class="radial-label">Audit Vulns</span>
+            </div>
+
+            <div class="radial-card">
+              <div class="radial-wrapper" data-pct="92">
+                <svg class="radial-svg" viewBox="0 0 36 36">
+                  <circle class="radial-bg" cx="18" cy="18" r="16"></circle>
+                  <circle class="radial-progress" cx="18" cy="18" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53"></circle>
+                </svg>
+                <span class="radial-value">92%</span>
+              </div>
+              <span class="radial-label">Beta Scope</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gsap-hidden" style="display: flex; flex-direction: column; gap: 10px;">
+          <div class="stack-layer">
+            <span class="stack-layer-name">01 · Client (Vercel)</span>
+            <span class="stack-layer-tech">React 19 · TypeScript · Vite 6 · Tailwind CSS · IndexedDB</span>
+          </div>
+          <div class="stack-layer">
+            <span class="stack-layer-name">02 · Auth &amp; Security</span>
+            <span class="stack-layer-tech">Clerk RS256 JWT · Strict CORS · Rate Limit · File Byte Guard</span>
+          </div>
+          <div class="stack-layer">
+            <span class="stack-layer-name">03 · API (Render)</span>
+            <span class="stack-layer-tech">Node.js 22 · Express · Docker · Poppler pdftoppm · Sharp</span>
+          </div>
+          <div class="stack-layer">
+            <span class="stack-layer-name">04 · AI &amp; OCR Seam</span>
+            <span class="stack-layer-tech">OpenRouter Failover · Gemini Vision · Tesseract.js</span>
+          </div>
+          <div class="stack-layer">
+            <span class="stack-layer-name">05 · Fact Grounding</span>
+            <span class="stack-layer-tech">Wikipedia + OpenAlex Adapter · Tavily / Brave Search Seam</span>
+          </div>
+          <div class="stack-layer">
+            <span class="stack-layer-name">06 · Persistence</span>
+            <span class="stack-layer-tech">Supabase PostgreSQL · Owner-Scoped Session &amp; Replica Tables</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PANEL 07: PRODUCTION ENGINEERING HURDLES SOLVED
+  ==================================================== -->
+  <section class="panel" id="panel-07" data-index="6" data-nav="07 ENGINEERING">
+    <div class="grid-lines-overlay"></div>
+
+    <div class="panel-container">
+      <div class="grid-2col" style="align-items: center;">
+        <div class="gsap-hidden">
+          <span class="section-tag">07 | ENGINEERING HARDENING</span>
+          <h2 class="section-title f-clash">What Broke.<br>What Shipped.</h2>
+          <p class="section-desc">
+            Shipping to live mobile and desktop users surfaced latency, memory, and security edge cases that local mocks never show. Click each item to inspect the production fix.
+          </p>
+        </div>
+
+        <div class="gsap-hidden">
+          <div class="accordion">
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="true">
+                <span class="acc-num f-mono">01</span>
+                <span class="acc-title">Cutting AI exam generation wait times</span>
+                <span class="acc-arrow">&times;</span>
+              </button>
+              <div class="acc-body">
+                Free reasoning models spent token budgets on hidden chain-of-thought and returned truncated JSON or HTTP 429 errors. Suppressing reasoning tokens, enforcing 22-second call timeouts, and rotating across fast instruct models made generation dependable.
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-num f-mono">02</span>
+                <span class="acc-title">Fact-checking brief syllabus outlines</span>
+                <span class="acc-arrow">+</span>
+              </button>
+              <div class="acc-body" hidden>
+                Short topic lists caused language models to invent unsupported claims. Adding a dedicated search-grounding module verifies claims against Wikipedia, OpenAlex, Tavily, or Brave before output and attaches reading links to each graded question.
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-num f-mono">03</span>
+                <span class="acc-title">Processing 30 to 50 MB scanned PDFs in Docker</span>
+                <span class="acc-arrow">+</span>
+              </button>
+              <div class="acc-body" hidden>
+                High-DPI PNG rasterization stalled on heavy biology hand-outs. Switching Poppler pdftoppm to 120-DPI JPEG output with magic-byte and ZIP-bomb checks kept container memory steady.
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span class="acc-num f-mono">04</span>
+                <span class="acc-title">Closing IDOR and answer-key tampering vectors</span>
+                <span class="acc-arrow">+</span>
+              </button>
+              <div class="acc-body" hidden>
+                Every persistence query now enforces an authenticated Clerk userId owner predicate, grading reads strictly from server-saved answer keys, and both workspaces pass pnpm audit with zero vulnerabilities.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+       PANEL 08: LIVE BETA CALL TO ACTION & RATING
+  ==================================================== -->
+  <section class="panel" id="panel-08" data-index="7" data-nav="08 BETA &amp; QR">
+    <div class="grid-lines-overlay"></div>
+
+    <div class="panel-container" style="max-width: 980px;">
+      <div class="gsap-hidden" style="text-align: center; margin-bottom: 24px;">
+        <span class="section-tag">08 | PUBLIC BETA &amp; FEEDBACK</span>
+        <h2 class="section-title f-clash" style="margin-bottom: 10px;">
+          Test Somma Live. Rate It Over 10.
+        </h2>
+        <p class="section-desc" style="margin: 0 auto; max-width: 620px;">
+          Upload one of your own course PDFs, run a quick practice exam, and send an honest <b>?/10</b> rating plus what felt rough so the next iteration gets sharper.
+        </p>
+      </div>
+
+      <div class="grid-4col gsap-hidden" style="margin-bottom: 22px; text-align: center;">
+        <div class="eleya-card" style="padding: 16px 12px;">
+          <div class="f-clash" style="font-size: 26px;">~13</div>
+          <div style="font-size: 10px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px;">Months Built</div>
+        </div>
+        <div class="eleya-card" style="padding: 16px 12px;">
+          <div class="f-clash" style="font-size: 26px;">50 MB</div>
+          <div style="font-size: 10px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px;">Max Upload</div>
+        </div>
+        <div class="eleya-card" style="padding: 16px 12px;">
+          <div class="f-clash" style="font-size: 26px;">06</div>
+          <div style="font-size: 10px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px;">Core Modules</div>
+        </div>
+        <div class="eleya-card" style="padding: 16px 12px;">
+          <div class="f-clash" style="font-size: 26px;">?/10</div>
+          <div style="font-size: 10px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px;">Your Score</div>
+        </div>
+      </div>
+
+      <div class="grid-2col gsap-hidden" style="gap: 16px; margin-bottom: 22px;">
+        <div class="qr-block qr-clickable" data-qr-src="qr-somma-live.svg" data-qr-title="Try Somma Study Partner (Live Beta)" data-qr-url="https://soma-study-partner.vercel.app" role="button" tabindex="0" title="Click to enlarge Live App QR code">
+          <div class="qr-box">
+            <img src="qr-somma-live.svg" alt="Somma Live App QR Code" width="96" height="96" loading="lazy" decoding="async">
+          </div>
+          <div class="qr-meta">
+            <span class="qr-label">01 · LAUNCH WEB APPLICATION</span>
+            <span class="qr-url">https://soma-study-partner.vercel.app</span>
+            <span class="qr-enlarge-notation">[CLICK TO ENLARGE QR]</span>
+          </div>
+        </div>
+
+        <div class="qr-block qr-clickable" data-qr-src="qr-somma-feedback.svg" data-qr-title="Send ?/10 Beta Rating on WhatsApp" data-qr-url="https://wa.me/qr/BIT3B3HUNBLKD1" role="button" tabindex="0" title="Click to enlarge WhatsApp Feedback QR code">
+          <div class="qr-box">
+            <img src="qr-somma-feedback.svg" alt="WhatsApp Feedback QR Code" width="96" height="96" loading="lazy" decoding="async">
+          </div>
+          <div class="qr-meta">
+            <span class="qr-label">02 · SEND ?/10 RATING &amp; FEEDBACK</span>
+            <span class="qr-url">https://wa.me/qr/BIT3B3HUNBLKD1</span>
+            <span class="qr-enlarge-notation">[CLICK TO ENLARGE QR]</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gsap-hidden" style="text-align: center; border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div style="text-align: left;">
+          <div class="f-clash" style="font-size: 17px;">Adeoye Emmanuel Opeyemi</div>
+          <div style="font-size: 12px; color: var(--text-muted);">Software Engineer · <a href="mailto:adeptswe@gmail.com" style="color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px;">adeptswe@gmail.com</a></div>
+        </div>
+        <div style="font-size: 10px; letter-spacing: 0.16em; color: var(--text-dim); text-transform: uppercase;">
+          THANK YOU FOR YOUR TIME &amp; ATTENTION
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- BOTTOM HUD NAVIGATION BAR -->
+<nav id="bottom-nav" aria-label="Slide navigation">
+  <div class="nav-links" id="nav-links-container">
+    <button class="nav-btn active" type="button" data-index="0">01 HERO</button>
+    <button class="nav-btn" type="button" data-index="1">02 PROBLEM</button>
+    <button class="nav-btn" type="button" data-index="2">03 FLOW</button>
+    <button class="nav-btn" type="button" data-index="3">04 FEATURES</button>
+    <button class="nav-btn" type="button" data-index="4">05 INTERFACE</button>
+    <button class="nav-btn" type="button" data-index="5">06 STACK</button>
+    <button class="nav-btn" type="button" data-index="6">07 ENGINEERING</button>
+    <button class="nav-btn" type="button" data-index="7">08 BETA &amp; QR</button>
+  </div>
+
+  <div class="nav-counter">
+    <div id="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+    <span id="section-counter-text" class="f-clash">01 / 08</span>
+  </div>
+</nav>
+
+<!-- QR ENLARGEMENT MODAL OVERLAY -->
+<div id="qr-modal" class="qr-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+  <div class="qr-modal-content">
+    <button type="button" class="qr-modal-close" id="qr-modal-close-btn" aria-label="Close enlarged QR code">&times;</button>
+    <img id="qr-modal-img" src="qr-somma-live.svg" alt="Enlarged QR Code" class="qr-modal-img">
+    <div id="qr-modal-title" class="qr-modal-caption">Somma Live Beta Application</div>
+    <a id="qr-modal-url" href="https://soma-study-partner.vercel.app" target="_blank" rel="noopener noreferrer" style="font-size: 12px; color: var(--text-primary); word-break: break-all; text-decoration: underline; text-underline-offset: 3px;">https://soma-study-partner.vercel.app</a>
+    <div style="font-size: 10px; color: var(--text-dim); letter-spacing: 0.12em; text-transform: uppercase;">Click outside or press ESC to close</div>
+  </div>
+</div>
+
+<!-- LOCAL GSAP ENGINE (WITH ZERO-DEPENDENCY FALLBACK) -->
+<script src="./gsap.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  var THEME_STORAGE_KEY = 'somma-deck-theme';
+  var root = document.documentElement;
+  var themeToggle = document.getElementById('theme-toggle');
+  var themeToggleLabel = document.getElementById('theme-toggle-label');
+  var trackWrap = document.getElementById('track-wrap');
+  var track = document.getElementById('track');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var navBtns = Array.prototype.slice.call(document.querySelectorAll('.nav-btn'));
+  var progressBar = document.getElementById('progress-bar');
+  var sectionCounterText = document.getElementById('section-counter-text');
+  var totalPanels = panels.length;
+  var currentIndex = 0;
+  var hasGsap = typeof window.gsap !== 'undefined';
+
+  // Detect low-bandwidth or reduced-motion environments to avoid background video decode overhead
+  function shouldPauseHeroVideo() {
+    if (currentIndex !== 0 || document.hidden) return true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g')) return true;
+    return false;
+  }
+
+  function syncHeroVideoPlayback() {
+    var vidDark = document.getElementById('hero-video-dark');
+    var vidLight = document.getElementById('hero-video-light');
+    if (shouldPauseHeroVideo()) {
+      if (vidDark) vidDark.pause();
+      if (vidLight) vidLight.pause();
+      return;
+    }
+    var isLight = root.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      if (vidDark) vidDark.pause();
+      if (vidLight) {
+        var pl = vidLight.play();
+        if (pl && typeof pl.catch === 'function') pl.catch(function () {});
+      }
+    } else {
+      if (vidLight) vidLight.pause();
+      if (vidDark) {
+        var pd = vidDark.play();
+        if (pd && typeof pd.catch === 'function') pd.catch(function () {});
+      }
+    }
+  }
+
+  document.addEventListener('visibilitychange', syncHeroVideoPlayback);
+
+  function setTheme(theme, persist) {
+    var nextTheme = theme === 'light' ? 'light' : 'dark';
+    var isLight = nextTheme === 'light';
+    root.setAttribute('data-theme', nextTheme);
+    root.style.colorScheme = nextTheme;
+
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light projection theme');
+    }
+    if (themeToggleLabel) {
+      themeToggleLabel.textContent = isLight ? 'DARK' : 'LIGHT';
+    }
+
+    syncHeroVideoPlayback();
+
+    if (persist !== false) {
+      try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch (err) {}
+    }
+  }
+
+  setTheme(root.getAttribute('data-theme') || 'dark', false);
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+    });
+  }
+
+  // Radial gauge animation (Panel 06)
+  function animateRadialProgress(container) {
+    if (!container) return;
+    var wrappers = container.querySelectorAll('.radial-wrapper');
+    wrappers.forEach(function (wrap) {
+      var pct = parseInt(wrap.getAttribute('data-pct'), 10) || 0;
+      var circle = wrap.querySelector('.radial-progress');
+      if (!circle) return;
+      var circumference = 100.53;
+      var offset = circumference - (circumference * pct / 100);
+      if (hasGsap) {
+        gsap.to(circle, { strokeDashoffset: offset, duration: 0.75, ease: 'power2.out', overwrite: 'auto' });
+      } else {
+        circle.style.strokeDashoffset = String(offset);
+      }
+    });
+  }
+
+  // Interactive UI Preview Tabs (Panel 05)
+  var previewTabBtns = Array.prototype.slice.call(document.querySelectorAll('.preview-tab-btn'));
+  var previewPanes = Array.prototype.slice.call(document.querySelectorAll('.preview-pane'));
+  var previewStateLabel = document.getElementById('preview-state-label');
+  var previewLabels = {
+    'pane-grading': '[STATE: FACT-CHECKED RESULTS]',
+    'pane-studio': '[STATE: 50 MB STUDIO & VAULT]',
+    'pane-reminder': '[STATE: DAILY STUDY REMINDER]'
+  };
+
+  previewTabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var targetId = btn.getAttribute('data-preview-target');
+      previewTabBtns.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      previewPanes.forEach(function (pane) {
+        pane.classList.toggle('is-active', pane.id === targetId);
+      });
+      if (previewStateLabel && previewLabels[targetId]) {
+        previewStateLabel.textContent = previewLabels[targetId];
+      }
+    });
+  });
+
+  // Accordion (Panel 07)
+  var accTriggers = Array.prototype.slice.call(document.querySelectorAll('.acc-trigger'));
+  accTriggers.forEach(function (trigger) {
+    trigger.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var item = trigger.closest('.acc-item');
+      var body = item ? item.querySelector('.acc-body') : null;
+      var isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+      accTriggers.forEach(function (t) {
+        t.setAttribute('aria-expanded', 'false');
+        var arrow = t.querySelector('.acc-arrow');
+        if (arrow) arrow.textContent = '+';
+        var b = t.closest('.acc-item').querySelector('.acc-body');
+        if (b) b.hidden = true;
+      });
+
+      if (!isOpen && body) {
+        trigger.setAttribute('aria-expanded', 'true');
+        var activeArrow = trigger.querySelector('.acc-arrow');
+        if (activeArrow) activeArrow.textContent = '\u00d7';
+        body.hidden = false;
+        if (hasGsap) {
+          gsap.fromTo(body, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+        }
+      }
+    });
+  });
+
+  // QR Modal Handlers
+  var qrModal = document.getElementById('qr-modal');
+  var qrModalImg = document.getElementById('qr-modal-img');
+  var qrModalTitle = document.getElementById('qr-modal-title');
+  var qrModalUrl = document.getElementById('qr-modal-url');
+  var qrModalCloseBtn = document.getElementById('qr-modal-close-btn');
+  var qrReturnFocus = null;
+
+  function openQrModal(src, title, url) {
+    if (!qrModal) return;
+    qrReturnFocus = document.activeElement;
+    if (qrModalImg && src) qrModalImg.src = src;
+    if (qrModalTitle && title) qrModalTitle.textContent = title;
+    if (qrModalUrl && url) {
+      qrModalUrl.textContent = url;
+      qrModalUrl.href = url;
+    }
+    qrModal.classList.add('active');
+    if (qrModalCloseBtn) qrModalCloseBtn.focus({ preventScroll: true });
+  }
+
+  function closeQrModal() {
+    if (!qrModal || !qrModal.classList.contains('active')) return;
+    qrModal.classList.remove('active');
+    if (qrReturnFocus && typeof qrReturnFocus.focus === 'function') {
+      qrReturnFocus.focus({ preventScroll: true });
+    }
+    qrReturnFocus = null;
+  }
+
+  document.querySelectorAll('.qr-clickable').forEach(function (block) {
+    function triggerQr(e) {
+      e.stopPropagation();
+      openQrModal(
+        block.getAttribute('data-qr-src'),
+        block.getAttribute('data-qr-title'),
+        block.getAttribute('data-qr-url')
+      );
+    }
+    block.addEventListener('click', triggerQr);
+    block.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerQr(e);
+      }
+    });
+  });
+
+  if (qrModal) {
+    qrModal.addEventListener('click', function (e) {
+      if (e.target === qrModal) closeQrModal();
+    });
+  }
+  if (qrModalCloseBtn) {
+    qrModalCloseBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeQrModal();
+    });
+  }
+
+  // Horizontal Slide Navigation Engine (Composite-Only Transform)
+  function updateProgress(xPos, panelWidth) {
+    if (!progressBar) return;
+    var maxDistance = (totalPanels - 1) * panelWidth;
+    var progress = maxDistance > 0 ? Math.min(1, Math.max(0, Math.abs(xPos) / maxDistance)) : 0;
+    progressBar.style.transform = 'scaleX(' + progress + ')';
+  }
+
+  function revealPanelElements(panel) {
+    if (!panel) return;
+    if (panel.style.contentVisibility === 'auto') {
+      panel.style.contentVisibility = 'visible';
+    }
+    var els = panel.querySelectorAll('.gsap-hidden');
+    if (!els.length) return;
+    if (hasGsap) {
+      gsap.to(els, {
+        opacity: 1,
+        y: 0,
+        stagger: 0.05,
+        duration: 0.5,
+        ease: 'power2.out',
+        overwrite: 'auto'
+      });
+    } else {
+      els.forEach(function (el) {
+        el.style.opacity = '1';
+        el.style.transform = 'translate3d(0, 0, 0)';
+      });
+    }
+  }
+
+  function goToSection(index, duration) {
+    if (typeof duration === 'undefined') duration = 0.72;
+    currentIndex = Math.max(0, Math.min(totalPanels - 1, index));
+    var panelWidth = window.innerWidth;
+    var targetX = -currentIndex * panelWidth;
+
+    if (hasGsap) {
+      if (duration === 0) {
+        gsap.set(track, { x: targetX, force3D: true });
+        updateProgress(targetX, panelWidth);
+      } else {
+        gsap.to(track, {
+          x: targetX,
+          duration: duration,
+          ease: 'power2.out',
+          force3D: true,
+          overwrite: 'auto',
+          onUpdate: function () {
+            updateProgress(Number(gsap.getProperty(track, 'x')) || 0, panelWidth);
+          }
+        });
+      }
+    } else {
+      track.style.transition = duration === 0 ? 'none' : 'transform ' + duration + 's cubic-bezier(0.22, 1, 0.36, 1)';
+      track.style.transform = 'translate3d(' + targetX + 'px, 0, 0)';
+      updateProgress(targetX, panelWidth);
+    }
+
+    if (sectionCounterText) {
+      sectionCounterText.textContent = String(currentIndex + 1).padStart(2, '0') + ' / ' + String(totalPanels).padStart(2, '0');
+    }
+
+    navBtns.forEach(function (btn, idx) {
+      btn.classList.toggle('active', idx === currentIndex);
+    });
+
+    var activePanel = panels[currentIndex];
+    if (currentIndex > 0) {
+      revealPanelElements(activePanel);
+    }
+    if (activePanel && activePanel.id === 'panel-06') {
+      animateRadialProgress(document.getElementById('arch-radials'));
+    }
+
+    // Pause hero background video off-screen so panels 02-08 run with zero video decode cost
+    syncHeroVideoPlayback();
+  }
+
+  goToSection(0, 0);
+
+  // Navigation button clicks
+  navBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var idx = parseInt(btn.getAttribute('data-index'), 10);
+      goToSection(idx, 0.78);
+    });
+  });
+
+  // Debounced mouse wheel / trackpad horizontal & vertical navigation
+  var wheelTimer = null;
+  window.addEventListener('wheel', function (e) {
+    if (qrModal && qrModal.classList.contains('active')) return;
+
+    // Allow natural vertical scroll inside an overflowing mobile container before snapping slides
+    var container = e.target.closest ? e.target.closest('.panel-container') : null;
+    if (container && Math.abs(e.deltaY) > Math.abs(e.deltaX) && container.scrollHeight > container.clientHeight + 4) {
+      var atTop = container.scrollTop <= 0 && e.deltaY < 0;
+      var atBottom = container.scrollTop + container.clientHeight >= container.scrollHeight - 2 && e.deltaY > 0;
+      if (!atTop && !atBottom) return;
+    }
+
+    e.preventDefault();
+    var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(delta) < 10 || wheelTimer) return;
+
+    if (delta > 0 && currentIndex < totalPanels - 1) {
+      goToSection(currentIndex + 1);
+    } else if (delta < 0 && currentIndex > 0) {
+      goToSection(currentIndex - 1);
+    }
+
+    wheelTimer = setTimeout(function () {
+      wheelTimer = null;
+    }, 420);
+  }, { passive: false });
+
+  // Keyboard navigation
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeQrModal();
+      return;
+    }
+    if (qrModal && qrModal.classList.contains('active')) return;
+    if (['INPUT', 'TEXTAREA'].indexOf(document.activeElement.tagName) !== -1) return;
+
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      if (currentIndex < totalPanels - 1) goToSection(currentIndex + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      if (currentIndex > 0) goToSection(currentIndex - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goToSection(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goToSection(totalPanels - 1);
+    } else if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+    } else if (e.key >= '1' && e.key <= String(totalPanels) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      goToSection(parseInt(e.key, 10) - 1);
+    }
+  });
+
+  // Mouse drag navigation (RAF-throttled composite transform)
+  var isDragging = false;
+  var startX = 0;
+  var startTrackX = 0;
+  var dragRaf = null;
+
+  if (trackWrap) {
+    trackWrap.addEventListener('mousedown', function (e) {
+      if (e.target.closest('button, a, video, .qr-clickable, .qr-modal-overlay, .acc-trigger, .preview-tab-btn')) return;
+      isDragging = true;
+      startX = e.clientX;
+      startTrackX = -currentIndex * window.innerWidth;
+      trackWrap.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      if (!isDragging) return;
+      var deltaX = e.clientX - startX;
+      if (!dragRaf) {
+        dragRaf = requestAnimationFrame(function () {
+          if (hasGsap) {
+            gsap.set(track, { x: startTrackX + deltaX, force3D: true });
+          } else {
+            track.style.transition = 'none';
+            track.style.transform = 'translate3d(' + (startTrackX + deltaX) + 'px, 0, 0)';
+          }
+          dragRaf = null;
+        });
+      }
+    });
+
+    window.addEventListener('mouseup', function (e) {
+      if (!isDragging) return;
+      isDragging = false;
+      if (dragRaf) {
+        cancelAnimationFrame(dragRaf);
+        dragRaf = null;
+      }
+      trackWrap.style.cursor = 'grab';
+
+      var deltaX = e.clientX - startX;
+      var threshold = window.innerWidth * 0.12;
+      if (deltaX < -threshold && currentIndex < totalPanels - 1) {
+        goToSection(currentIndex + 1);
+      } else if (deltaX > threshold && currentIndex > 0) {
+        goToSection(currentIndex - 1);
+      } else {
+        goToSection(currentIndex);
+      }
+    });
+  }
+
+  // Mobile touch swipe navigation
+  var touchStartX = 0;
+  var touchStartY = 0;
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchend', function (e) {
+    if (qrModal && qrModal.classList.contains('active')) return;
+    if (e.changedTouches.length === 1) {
+      var deltaX = e.changedTouches[0].clientX - touchStartX;
+      var deltaY = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.35) {
+        if (deltaX < 0 && currentIndex < totalPanels - 1) {
+          goToSection(currentIndex + 1);
+        } else if (deltaX > 0 && currentIndex > 0) {
+          goToSection(currentIndex - 1);
+        }
+      }
+    }
+  }, { passive: true });
+
+  // Resize snap
+  window.addEventListener('resize', function () {
+    goToSection(currentIndex, 0);
+  });
+
+  // Reduced motion media query hook
+  if (hasGsap && typeof gsap.matchMedia === 'function') {
+    var mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: reduce)', function () {
+      gsap.globalTimeline.timeScale(100);
+      syncHeroVideoPlayback();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
