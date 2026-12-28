@@ -1914,6 +1914,392 @@ a.hero-logo-card:active,
     transform: none !important;
   }
 }
+
+/* ===================================================
+   PANEL 06: TEAM FAENA HANGING LANYARD CREDITS
+==================================================== */
+.credits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 18px;
+}
+.credits-header-right {
+  max-width: 340px;
+}
+.credits-hint {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.credits-line {
+  position: relative;
+  width: 100%;
+}
+.credits-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+  padding-bottom: 10px;
+}
+.credits-rope {
+  position: absolute;
+  top: 0;
+  left: 6%;
+  width: 88%;
+  height: 32px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.credits-rope path {
+  fill: none;
+  stroke: var(--border-bright);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.credit-hang {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--pin, 10px);
+}
+.credit-pin {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: var(--pin, 10px);
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 1px solid var(--border-bright);
+  background: var(--surface-open);
+}
+.credit-pendulum {
+  position: relative;
+  width: 100%;
+  max-width: 268px;
+  padding-top: var(--drop, 20px);
+  transform-origin: 50% 0;
+  transform: rotate(var(--rest, 0deg));
+}
+.credit-string {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: var(--drop, 20px);
+  margin-left: -0.5px;
+  background: var(--border-bright);
+}
+.credit-card {
+  position: relative;
+  perspective: 1000px;
+  width: 100%;
+}
+.credit-clip {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: -10px;
+  width: 22px;
+  height: 16px;
+  margin-left: -11px;
+  border: 1px solid var(--border-bright);
+  background: var(--surface-open);
+}
+.credit-clip::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+}
+.credit-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+  cursor: pointer;
+}
+.credit-inner {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 660ms cubic-bezier(0.3, 1, 0.25, 0.95);
+}
+.credit-card.is-flipped .credit-inner {
+  transform: rotateY(180deg);
+}
+.credit-face {
+  position: relative;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.credit-back {
+  background: var(--surface-deep);
+  border-color: var(--border-bright);
+  transform: rotateY(180deg);
+}
+.credit-sheen {
+  --mx: 50%;
+  --my: 50%;
+  --glow: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: calc(var(--glow) * 0.45);
+  background: radial-gradient(
+    62% 48% at var(--mx) var(--my),
+    var(--spotlight-border),
+    transparent 74%
+  );
+}
+.credit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+.credit-portrait {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  border: 1px solid var(--border-color);
+  background: var(--surface-deep);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.credit-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.credit-monogram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.credit-initials {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--text-primary);
+}
+.credit-tag-pill {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-muted);
+}
+.credit-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.credit-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+.credit-alias-badge {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border: 1px solid var(--border-bright);
+  background: var(--surface-deep);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+.credit-role {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  min-height: 30px;
+  line-height: 1.35;
+}
+.credit-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+.credit-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-size: 12px;
+}
+.credit-mini-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+.credit-mini-avatar {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.credit-mini-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.credit-mini-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+.credit-mini-role {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.credit-bio {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+.credit-connect {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.credit-connect-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+}
+.credit-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.credit-link-primary {
+  background: var(--text-primary);
+  color: var(--bg-color);
+  border-color: var(--text-primary);
+}
+.credit-link:hover {
+  opacity: 0.86;
+}
+.credits-bottom-bar {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+@media (max-width: 980px) {
+  .credits-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .credits-rope,
+  .credit-pin,
+  .credit-string,
+  .credit-clip {
+    display: none;
+  }
+  .credits-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .credit-hang,
+  .credit-pendulum {
+    padding-top: 0;
+    transform: none !important;
+    max-width: none;
+  }
+}
+@media (max-width: 600px) {
+  .credits-track {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credit-pendulum {
+    transform: none !important;
+  }
+  .credit-inner {
+    transition: transform 180ms ease;
+  }
+}
+
 </style>
 </head>
 
@@ -2061,13 +2447,179 @@ a.hero-logo-card:active,
   </section>
 
   <!-- ===================================================
-       PANEL 03: HOW TO USE / PRODUCT FLOW
+       PANEL 03: 6 CORE PRODUCT FEATURES
   ==================================================== -->
-  <section class="panel panel-surface-deep" id="panel-03" data-index="2" data-nav="03 FLOW" aria-label="Product workflow">
+  <section class="panel" id="panel-03" data-index="2" data-nav="03 FEATURES" aria-label="Six core capabilities">
+    <div class="grid-lines-overlay"></div>
+
+    <div class="panel-container">
+      <span class="section-tag gsap-hidden">03 | SIX CORE CAPABILITIES</span>
+      <h2 class="section-title f-clash gsap-hidden" style="margin-bottom: 20px;">Built For Real Coursework.</h2>
+
+      <div class="grid-3col feature-grid gsap-hidden">
+        <article class="eleya-card feature-card spotlight-host">
+          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-1">
+            <div class="feature-head">
+              <span class="feature-index">01 / UPLOAD &amp; OCR</span>
+              <span class="feature-head-right">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 12 15 15"></polyline>
+                </svg>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </span>
+            </div>
+            <h3 class="feature-title f-clash">50&nbsp;MB Document &amp; Scan OCR</h3>
+            <p class="feature-copy">Extracts clean text from digital PDFs, scanned PDFs, DOCX, Markdown, TXT, and camera photos with magic-byte file validation.</p>
+          </button>
+          <div class="feature-drawer" id="feat-spec-1" aria-hidden="true" inert>
+            <div class="feature-drawer-inner">
+              <div class="feature-spec">
+                <div class="feature-spec-row"><span class="feature-spec-k">Pipeline</span><span class="feature-spec-v">Poppler 120-DPI JPEG · Vision · Tesseract</span></div>
+                <div class="feature-spec-row"><span class="feature-spec-k">Guard</span><span class="feature-spec-v">Magic-byte + ZIP-bomb inspection</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="eleya-card feature-card spotlight-host">
+          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-2">
+            <div class="feature-head">
+              <span class="feature-index">02 / HYBRID VAULT</span>
+              <span class="feature-head-right">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </span>
+            </div>
+            <h3 class="feature-title f-clash">Local Vault + Cloud Replica</h3>
+            <p class="feature-copy">Stores heavy files locally in browser IndexedDB while syncing a gzip-compressed text replica to Supabase for cross-session reuse.</p>
+          </button>
+          <div class="feature-drawer" id="feat-spec-2" aria-hidden="true" inert>
+            <div class="feature-drawer-inner">
+              <div class="feature-spec">
+                <div class="feature-spec-row"><span class="feature-spec-k">Local Cache</span><span class="feature-spec-v">IndexedDB full binary</span></div>
+                <div class="feature-spec-row"><span class="feature-spec-k">Cloud Sync</span><span class="feature-spec-v">~2.4&nbsp;KB gzipped PostgreSQL row</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="eleya-card feature-card spotlight-host">
+          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-3">
+            <div class="feature-head">
+              <span class="feature-index">03 / EXAM ENGINE</span>
+              <span class="feature-head-right">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </span>
+            </div>
+            <h3 class="feature-title f-clash">Dual-Mode AI Generation</h3>
+            <p class="feature-copy">Switches between strict full-note grounding and syllabus-outline expansion with automatic multi-key, multi-model OpenRouter failover.</p>
+          </button>
+          <div class="feature-drawer" id="feat-spec-3" aria-hidden="true" inert>
+            <div class="feature-drawer-inner">
+              <div class="feature-spec">
+                <div class="feature-spec-row"><span class="feature-spec-k">Timeout Cap</span><span class="feature-spec-v">22s per instruct call</span></div>
+                <div class="feature-spec-row"><span class="feature-spec-k">Resilience</span><span class="feature-spec-v">Multi-key model rotation</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="eleya-card feature-card spotlight-host">
+          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-4">
+            <div class="feature-head">
+              <span class="feature-index">04 / VERIFICATION</span>
+              <span class="feature-head-right">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <polyline points="8 11 10.5 13.5 14.5 9.5"></polyline>
+                </svg>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </span>
+            </div>
+            <h3 class="feature-title f-clash">Fact-Checking &amp; Citations</h3>
+            <p class="feature-copy">Cross-checks generated questions against Wikipedia, OpenAlex, Tavily, or Brave and attaches clickable source links to every answer.</p>
+          </button>
+          <div class="feature-drawer" id="feat-spec-4" aria-hidden="true" inert>
+            <div class="feature-drawer-inner">
+              <div class="feature-spec">
+                <div class="feature-spec-row"><span class="feature-spec-k">Sources</span><span class="feature-spec-v">Wikipedia · OpenAlex · Tavily/Brave</span></div>
+                <div class="feature-spec-row"><span class="feature-spec-k">Output</span><span class="feature-spec-v">Per-question reference pill</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="eleya-card feature-card spotlight-host">
+          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-5">
+            <div class="feature-head">
+              <span class="feature-index">05 / GRADING &amp; STATS</span>
+              <span class="feature-head-right">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </span>
+            </div>
+            <h3 class="feature-title f-clash">Accent Grading &amp; Analytics</h3>
+            <p class="feature-copy">Evaluates objective and written answers against server-held keys, marking results with green or red border accents and live score charts.</p>
+          </button>
+          <div class="feature-drawer" id="feat-spec-5" aria-hidden="true" inert>
+            <div class="feature-drawer-inner">
+              <div class="feature-spec">
+                <div class="feature-spec-row"><span class="feature-spec-k">Integrity</span><span class="feature-spec-v">Server-side answer key lookup</span></div>
+                <div class="feature-spec-row"><span class="feature-spec-k">Telemetry</span><span class="feature-spec-v">Weak-topic mastery tracking</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="eleya-card feature-card spotlight-host">
+          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-6">
+            <div class="feature-head">
+              <span class="feature-index">06 / HABIT LOOP</span>
+              <span class="feature-head-right">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </span>
+            </div>
+            <h3 class="feature-title f-clash">Focus Room &amp; Daily Prompts</h3>
+            <p class="feature-copy">Includes a persistent study timer, a pinned Knowledge Vault, and post-login onboarding for warm, non-generic daily practice reminders.</p>
+          </button>
+          <div class="feature-drawer" id="feat-spec-6" aria-hidden="true" inert>
+            <div class="feature-drawer-inner">
+              <div class="feature-spec">
+                <div class="feature-spec-row"><span class="feature-spec-k">Cadence</span><span class="feature-spec-v">Clerk-scoped daily slot + local alarm</span></div>
+                <div class="feature-spec-row"><span class="feature-spec-k">Quota</span><span class="feature-spec-v">3 timed exams / day</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<!-- ===================================================
+       PANEL 04: HOW TO USE / PRODUCT FLOW
+  ==================================================== -->
+  <section class="panel panel-surface-deep" id="panel-04" data-index="3" data-nav="04 FLOW" aria-label="Product workflow">
     <div class="panel-container">
       <div class="grid-2col">
         <div class="gsap-hidden">
-          <span class="section-tag">03 | PRODUCT WORKFLOW</span>
+          <span class="section-tag">04 | PRODUCT WORKFLOW</span>
           <h2 class="section-title f-clash">Four Steps From File To Score.</h2>
           <p class="section-desc" style="margin-bottom: 22px;">
             Upload a document once. Somma caches the original file in your browser and stores a compressed text replica so repeat exams start in seconds.
@@ -2236,313 +2788,12 @@ a.hero-logo-card:active,
     </div>
   </section>
 
-  <!-- ===================================================
-       PANEL 04: 6 CORE PRODUCT FEATURES
+<!-- ===================================================
+       PANEL 05: SYSTEM ARCHITECTURE & TECH STACK
   ==================================================== -->
-  <section class="panel" id="panel-04" data-index="3" data-nav="04 FEATURES" aria-label="Six core capabilities">
-    <div class="grid-lines-overlay"></div>
-
+  <section class="panel panel-surface-deep" id="panel-05" data-index="4" data-nav="05 STACK" aria-label="Production architecture and stack">
     <div class="panel-container">
-      <span class="section-tag gsap-hidden">04 | SIX CORE CAPABILITIES</span>
-      <h2 class="section-title f-clash gsap-hidden" style="margin-bottom: 20px;">Built For Real Coursework.</h2>
-
-      <div class="grid-3col feature-grid gsap-hidden">
-        <article class="eleya-card feature-card spotlight-host">
-          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-1">
-            <div class="feature-head">
-              <span class="feature-index">01 / UPLOAD &amp; OCR</span>
-              <span class="feature-head-right">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="12" y1="18" x2="12" y2="12"></line>
-                  <polyline points="9 15 12 12 15 15"></polyline>
-                </svg>
-                <span class="feature-plus" aria-hidden="true">+</span>
-              </span>
-            </div>
-            <h3 class="feature-title f-clash">50&nbsp;MB Document &amp; Scan OCR</h3>
-            <p class="feature-copy">Extracts clean text from digital PDFs, scanned PDFs, DOCX, Markdown, TXT, and camera photos with magic-byte file validation.</p>
-          </button>
-          <div class="feature-drawer" id="feat-spec-1" aria-hidden="true" inert>
-            <div class="feature-drawer-inner">
-              <div class="feature-spec">
-                <div class="feature-spec-row"><span class="feature-spec-k">Pipeline</span><span class="feature-spec-v">Poppler 120-DPI JPEG · Vision · Tesseract</span></div>
-                <div class="feature-spec-row"><span class="feature-spec-k">Guard</span><span class="feature-spec-v">Magic-byte + ZIP-bomb inspection</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="eleya-card feature-card spotlight-host">
-          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-2">
-            <div class="feature-head">
-              <span class="feature-index">02 / HYBRID VAULT</span>
-              <span class="feature-head-right">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                </svg>
-                <span class="feature-plus" aria-hidden="true">+</span>
-              </span>
-            </div>
-            <h3 class="feature-title f-clash">Local Vault + Cloud Replica</h3>
-            <p class="feature-copy">Stores heavy files locally in browser IndexedDB while syncing a gzip-compressed text replica to Supabase for cross-session reuse.</p>
-          </button>
-          <div class="feature-drawer" id="feat-spec-2" aria-hidden="true" inert>
-            <div class="feature-drawer-inner">
-              <div class="feature-spec">
-                <div class="feature-spec-row"><span class="feature-spec-k">Local Cache</span><span class="feature-spec-v">IndexedDB full binary</span></div>
-                <div class="feature-spec-row"><span class="feature-spec-k">Cloud Sync</span><span class="feature-spec-v">~2.4&nbsp;KB gzipped PostgreSQL row</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="eleya-card feature-card spotlight-host">
-          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-3">
-            <div class="feature-head">
-              <span class="feature-index">03 / EXAM ENGINE</span>
-              <span class="feature-head-right">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                </svg>
-                <span class="feature-plus" aria-hidden="true">+</span>
-              </span>
-            </div>
-            <h3 class="feature-title f-clash">Dual-Mode AI Generation</h3>
-            <p class="feature-copy">Switches between strict full-note grounding and syllabus-outline expansion with automatic multi-key, multi-model OpenRouter failover.</p>
-          </button>
-          <div class="feature-drawer" id="feat-spec-3" aria-hidden="true" inert>
-            <div class="feature-drawer-inner">
-              <div class="feature-spec">
-                <div class="feature-spec-row"><span class="feature-spec-k">Timeout Cap</span><span class="feature-spec-v">22s per instruct call</span></div>
-                <div class="feature-spec-row"><span class="feature-spec-k">Resilience</span><span class="feature-spec-v">Multi-key model rotation</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="eleya-card feature-card spotlight-host">
-          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-4">
-            <div class="feature-head">
-              <span class="feature-index">04 / VERIFICATION</span>
-              <span class="feature-head-right">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  <polyline points="8 11 10.5 13.5 14.5 9.5"></polyline>
-                </svg>
-                <span class="feature-plus" aria-hidden="true">+</span>
-              </span>
-            </div>
-            <h3 class="feature-title f-clash">Fact-Checking &amp; Citations</h3>
-            <p class="feature-copy">Cross-checks generated questions against Wikipedia, OpenAlex, Tavily, or Brave and attaches clickable source links to every answer.</p>
-          </button>
-          <div class="feature-drawer" id="feat-spec-4" aria-hidden="true" inert>
-            <div class="feature-drawer-inner">
-              <div class="feature-spec">
-                <div class="feature-spec-row"><span class="feature-spec-k">Sources</span><span class="feature-spec-v">Wikipedia · OpenAlex · Tavily/Brave</span></div>
-                <div class="feature-spec-row"><span class="feature-spec-k">Output</span><span class="feature-spec-v">Per-question reference pill</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="eleya-card feature-card spotlight-host">
-          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-5">
-            <div class="feature-head">
-              <span class="feature-index">05 / GRADING &amp; STATS</span>
-              <span class="feature-head-right">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                </svg>
-                <span class="feature-plus" aria-hidden="true">+</span>
-              </span>
-            </div>
-            <h3 class="feature-title f-clash">Accent Grading &amp; Analytics</h3>
-            <p class="feature-copy">Evaluates objective and written answers against server-held keys, marking results with green or red border accents and live score charts.</p>
-          </button>
-          <div class="feature-drawer" id="feat-spec-5" aria-hidden="true" inert>
-            <div class="feature-drawer-inner">
-              <div class="feature-spec">
-                <div class="feature-spec-row"><span class="feature-spec-k">Integrity</span><span class="feature-spec-v">Server-side answer key lookup</span></div>
-                <div class="feature-spec-row"><span class="feature-spec-k">Telemetry</span><span class="feature-spec-v">Weak-topic mastery tracking</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="eleya-card feature-card spotlight-host">
-          <button type="button" class="feature-trigger" aria-expanded="false" aria-controls="feat-spec-6">
-            <div class="feature-head">
-              <span class="feature-index">06 / HABIT LOOP</span>
-              <span class="feature-head-right">
-                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <span class="feature-plus" aria-hidden="true">+</span>
-              </span>
-            </div>
-            <h3 class="feature-title f-clash">Focus Room &amp; Daily Prompts</h3>
-            <p class="feature-copy">Includes a persistent study timer, a pinned Knowledge Vault, and post-login onboarding for warm, non-generic daily practice reminders.</p>
-          </button>
-          <div class="feature-drawer" id="feat-spec-6" aria-hidden="true" inert>
-            <div class="feature-drawer-inner">
-              <div class="feature-spec">
-                <div class="feature-spec-row"><span class="feature-spec-k">Cadence</span><span class="feature-spec-v">Clerk-scoped daily slot + local alarm</span></div>
-                <div class="feature-spec-row"><span class="feature-spec-k">Quota</span><span class="feature-spec-v">3 timed exams / day</span></div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================
-       PANEL 05: INTERACTIVE PRODUCT INTERFACE PREVIEW
-  ==================================================== -->
-  <section class="panel" id="panel-05" data-index="4" data-nav="05 INTERFACE" aria-label="Live interface walkthrough">
-    <div class="grid-lines-overlay"></div>
-
-    <div class="panel-container">
-      <span class="section-tag gsap-hidden">05 | LIVE INTERFACE WALKTHROUGH</span>
-
-      <div class="grid-2col" style="align-items: start;">
-        <div class="gsap-hidden">
-          <h2 class="section-title f-clash">Clean Signals. Zero Visual Clutter.</h2>
-          <p class="section-desc">
-            Every screen strips away noise so students focus on the question, the clock, and clear post-exam corrections. Click each state below to inspect the live product UI pattern.
-          </p>
-
-          <div class="preview-tabs tab-strip" id="preview-tab-strip" role="tablist" aria-label="Somma interface preview states">
-            <button type="button" id="tab-grading" class="preview-tab-btn is-active" role="tab" aria-selected="true" aria-controls="pane-grading" tabindex="0" data-preview-target="pane-grading" data-tab-index="0">[ 01 GRADED REVIEW ]</button>
-            <button type="button" id="tab-studio" class="preview-tab-btn" role="tab" aria-selected="false" aria-controls="pane-studio" tabindex="-1" data-preview-target="pane-studio" data-tab-index="1">[ 02 EXAM STUDIO ]</button>
-            <button type="button" id="tab-reminder" class="preview-tab-btn" role="tab" aria-selected="false" aria-controls="pane-reminder" tabindex="-1" data-preview-target="pane-reminder" data-tab-index="2">[ 03 DAILY REMINDER ]</button>
-            <div class="tab-strip-active" aria-hidden="true">
-              <span class="tab-strip-copy-item">[ 01 GRADED REVIEW ]</span>
-              <span class="tab-strip-copy-item">[ 02 EXAM STUDIO ]</span>
-              <span class="tab-strip-copy-item">[ 03 DAILY REMINDER ]</span>
-            </div>
-          </div>
-
-          <div class="eleya-card spotlight-host" style="margin-top: 16px; border-left: 2px solid var(--text-primary);">
-            <div style="font-size: 10px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 4px; font-weight: 600;">Design Restraint</div>
-            <div style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55;">
-              Result cards stay neutral on the surface and place green or red accents strictly on the border line and status icon for effortless reading.
-            </div>
-          </div>
-        </div>
-
-        <div class="gsap-hidden">
-          <div class="preview-window">
-            <div class="preview-window-bar">
-              <span>SOMMA_WEB_CLIENT // VERCEL</span>
-              <span id="preview-state-label">[STATE: FACT-CHECKED RESULTS]</span>
-            </div>
-
-            <div class="preview-window-body" id="preview-window-body">
-            <!-- PANE 1: GRADED REVIEW -->
-            <div class="preview-pane is-active" id="pane-grading" role="tabpanel" aria-labelledby="tab-grading" aria-hidden="false">
-              <div class="result-demo-card is-correct">
-                <div class="result-row">
-                  <div style="font-size: 13px; color: var(--text-primary); font-weight: 600;">
-                    Q1. Which asymptotic bound describes binary search lookup on a sorted array?
-                  </div>
-                  <span class="status-badge-pass">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    <span>CORRECT</span>
-                  </span>
-                </div>
-                <div style="font-size: 12px; color: var(--text-muted);">
-                  Your answer: <b>O(log n)</b> · Halves the search interval on each comparison.
-                </div>
-                <div class="ref-link-pill">
-                  <span>[VERIFIED SOURCE] OpenAlex / Wikipedia</span>
-                  <a href="https://en.wikipedia.org/wiki/Binary_search" target="_blank" rel="noopener noreferrer">Binary search reference</a>
-                </div>
-              </div>
-
-              <div class="result-demo-card is-wrong">
-                <div class="result-row">
-                  <div style="font-size: 13px; color: var(--text-primary); font-weight: 600;">
-                    Q2. In a min-heap array starting at index 0, where is the left child of node i?
-                  </div>
-                  <span class="status-badge-fail">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                    <span>MISSED</span>
-                  </span>
-                </div>
-                <div style="font-size: 12px; color: var(--text-muted);">
-                  Selected: 2i · Expected: <b>2i + 1</b> (index 2i applies only to 1-indexed heaps).
-                </div>
-                <div class="ref-link-pill">
-                  <span>[VERIFIED SOURCE] Wikipedia Computer Science</span>
-                  <a href="https://en.wikipedia.org/wiki/Binary_heap" target="_blank" rel="noopener noreferrer">Binary heap indexing</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- PANE 2: EXAM STUDIO -->
-            <div class="preview-pane" id="pane-studio" role="tabpanel" aria-labelledby="tab-studio" aria-hidden="true" inert>
-              <div class="eleya-card" style="background: var(--bg-color);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                  <span style="font-size: 12.5px; font-weight: 600;">CSC_301_Data_Structures.pdf</span>
-                  <span class="f-mono" style="font-size: 10px; color: var(--accent-pass);">[30.7&nbsp;MB · CACHED]</span>
-                </div>
-                <div style="font-size: 11.5px; color: var(--text-muted);">
-                  Browser Vault: Full binary stored · Cloud Replica: 2.4&nbsp;KB gzipped text synced.
-                </div>
-              </div>
-
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-                <div class="eleya-card" style="padding: 12px; background: var(--bg-color);">
-                  <span class="detail-label">FORMAT</span>
-                  <span style="font-size: 12.5px; font-weight: 600;">Mixed Paper</span>
-                </div>
-                <div class="eleya-card" style="padding: 12px; background: var(--bg-color);">
-                  <span class="detail-label">DURATION</span>
-                  <span style="font-size: 12.5px; font-weight: 600;">15 Minutes</span>
-                </div>
-                <div class="eleya-card" style="padding: 12px; background: var(--bg-color);">
-                  <span class="detail-label">GROUNDING</span>
-                  <span style="font-size: 12.5px; font-weight: 600; color: var(--accent-pass);">Fact-Checked</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- PANE 3: DAILY REMINDER ONBOARDING -->
-            <div class="preview-pane" id="pane-reminder" role="tabpanel" aria-labelledby="tab-reminder" aria-hidden="true" inert>
-              <div class="eleya-card" style="background: var(--bg-color);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                  <span class="detail-label" style="margin: 0;">DAILY PRACTICE SLOT</span>
-                  <span class="f-mono" style="font-size: 11px; color: var(--text-primary);">19:30 LOCAL</span>
-                </div>
-                <p style="font-size: 13px; color: var(--text-primary); line-height: 1.6; margin-bottom: 10px;">
-                  &ldquo;Got 15 quiet minutes tonight? Run one quick paper from your notes on Somma and close the tab knowing what stuck.&rdquo;
-                </p>
-                <div style="font-size: 11px; color: var(--text-dim);">
-                  Saved per Clerk user in Supabase + local browser schedule. Editable anytime.
-                </div>
-              </div>
-            </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================
-       PANEL 06: SYSTEM ARCHITECTURE & TECH STACK
-  ==================================================== -->
-  <section class="panel panel-surface-deep" id="panel-06" data-index="5" data-nav="06 STACK" aria-label="Production architecture and stack">
-    <div class="panel-container">
-      <span class="section-tag gsap-hidden">06 | PRODUCTION ARCHITECTURE &amp; STACK</span>
+      <span class="section-tag gsap-hidden">05 | PRODUCTION ARCHITECTURE &amp; STACK</span>
 
       <div class="grid-2col" style="align-items: start;">
         <div class="gsap-hidden">
@@ -2651,97 +2902,229 @@ a.hero-logo-card:active,
   </section>
 
   <!-- ===================================================
-       PANEL 07: PRODUCTION ENGINEERING HURDLES SOLVED
+       PANEL 06: TEAM FAENA CREDITS (HANGING LANYARD BADGES)
   ==================================================== -->
-  <section class="panel" id="panel-07" data-index="6" data-nav="07 ENGINEERING" aria-label="Engineering hardening">
+  <section class="panel" id="panel-06" data-index="5" data-nav="06 CREDIT" aria-label="Team Faena credits">
     <div class="grid-lines-overlay"></div>
 
-    <div class="panel-container">
-      <div class="grid-2col" style="align-items: center;">
-        <div class="gsap-hidden">
-          <span class="section-tag">07 | ENGINEERING HARDENING</span>
-          <h2 class="section-title f-clash">What Broke.<br>What Shipped.</h2>
-          <p class="section-desc">
-            Shipping to live mobile and desktop users surfaced latency, memory, and security edge cases that local mocks never show. Click each item to inspect the production fix.
-          </p>
+    <div class="panel-container" style="max-width: 1180px;">
+      <div class="credits-header gsap-hidden">
+        <div>
+          <span class="section-tag" style="margin-bottom: 8px;">06 | CREDITS &middot; TEAM FAENA</span>
+          <h2 class="section-title f-clash" style="margin-bottom: 6px;">Built By Team Faena.</h2>
         </div>
+        <div class="credits-header-right">
+          <p class="section-desc" style="font-size: 13px; margin-bottom: 6px;">
+            Four builders behind product direction, backend services, file compression, and full-stack engineering.
+          </p>
+          <span class="credits-hint">HOVER TO TILT &middot; CLICK OR TAP ANY BADGE TO FLIP FOR LINKS</span>
+        </div>
+      </div>
 
-        <div class="gsap-hidden">
-          <div class="accordion">
-            <div class="acc-item is-open">
-              <button class="acc-trigger" type="button" aria-expanded="true" aria-controls="acc-panel-1" id="acc-btn-1">
-                <span class="acc-num f-mono">01</span>
-                <span class="acc-title">Cutting AI exam generation wait times</span>
-                <span class="acc-arrow" aria-hidden="true">+</span>
-              </button>
-              <div class="acc-body-wrap" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1" aria-hidden="false">
-                <div class="acc-body-inner">
-                  <div class="acc-body">
-                    Free reasoning models spent token budgets on hidden chain-of-thought and returned truncated JSON or HTTP 429 errors. Suppressing reasoning tokens, enforcing 22-second call timeouts, and rotating across fast instruct models made generation dependable.
+      <div class="credits-line" id="credits-line">
+        <div class="credits-track">
+          <svg class="credits-rope" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 0 6 Q 500 38 1000 6"></path>
+          </svg>
+
+          <!-- #01 Churchill Olusumade -->
+          <div class="credit-hang" style="--pin: 8px; --drop: 18px; --rest: -1.3deg;">
+            <span class="credit-pin" aria-hidden="true"></span>
+            <div class="credit-pendulum">
+              <span class="credit-string" aria-hidden="true"></span>
+              <article class="credit-card" data-credit-id="churchill">
+                <span class="credit-clip" aria-hidden="true"></span>
+                <div class="credit-tilt credit-card-interactive" role="button" tabindex="0" aria-pressed="false" aria-label="Flip badge for Churchill Olusumade, Product Manager">
+                  <div class="credit-inner">
+                    <div class="credit-face credit-front" aria-hidden="false">
+                      <span class="credit-sheen" aria-hidden="true"></span>
+                      <div class="credit-row"><span>FAENA &middot; SOMMA</span><span>#01</span></div>
+                      <div class="credit-portrait credit-monogram">
+                        <span class="credit-initials f-clash">CO</span>
+                        <span class="credit-tag-pill">CORE BUILDER</span>
+                      </div>
+                      <h3 class="credit-name">Churchill Olusumade</h3>
+                      <p class="credit-role">Product Manager</p>
+                      <div class="credit-foot"><span>VIEW LINKS</span><span class="credit-arrow" aria-hidden="true">&#8599;</span></div>
+                    </div>
+                    <div class="credit-face credit-back" aria-hidden="true">
+                      <span class="credit-sheen" aria-hidden="true"></span>
+                      <div class="credit-row"><span>PROFILE / 01</span><span>FLIP BACK</span></div>
+                      <div class="credit-mini-id">
+                        <span class="credit-mini-avatar">CO</span>
+                        <div>
+                          <div class="credit-mini-name">Churchill Olusumade</div>
+                          <div class="credit-mini-role">Product Manager</div>
+                        </div>
+                      </div>
+                      <p class="credit-bio">Shapes product direction, student exam workflows, and release priorities across Somma.</p>
+                      <div class="credit-connect">
+                        <span class="credit-connect-label">CONNECT</span>
+                        <a class="credit-link credit-link-primary" href="https://www.linkedin.com/in/olusunmade-churchill-475b6b457" target="_blank" rel="noopener noreferrer">
+                          <span>LinkedIn Profile</span><span aria-hidden="true">&#8599;</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </article>
             </div>
+          </div>
 
-            <div class="acc-item">
-              <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-panel-2" id="acc-btn-2">
-                <span class="acc-num f-mono">02</span>
-                <span class="acc-title">Fact-checking brief syllabus outlines</span>
-                <span class="acc-arrow" aria-hidden="true">+</span>
-              </button>
-              <div class="acc-body-wrap" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" aria-hidden="true" inert>
-                <div class="acc-body-inner">
-                  <div class="acc-body">
-                    Short topic lists caused language models to invent unsupported claims. Adding a dedicated search-grounding module verifies claims against Wikipedia, OpenAlex, Tavily, or Brave before output and attaches reading links to each graded question.
+          <!-- #02 Olamide Olorunshola -->
+          <div class="credit-hang" style="--pin: 20px; --drop: 26px; --rest: 0.9deg;">
+            <span class="credit-pin" aria-hidden="true"></span>
+            <div class="credit-pendulum">
+              <span class="credit-string" aria-hidden="true"></span>
+              <article class="credit-card" data-credit-id="olamide">
+                <span class="credit-clip" aria-hidden="true"></span>
+                <div class="credit-tilt credit-card-interactive" role="button" tabindex="0" aria-pressed="false" aria-label="Flip badge for Olamide Olorunshola, Back-end Developer">
+                  <div class="credit-inner">
+                    <div class="credit-face credit-front" aria-hidden="false">
+                      <span class="credit-sheen" aria-hidden="true"></span>
+                      <div class="credit-row"><span>FAENA &middot; SOMMA</span><span>#02</span></div>
+                      <div class="credit-portrait">
+                        <img src="./Olamide.jpeg" alt="Olamide Olorunshola portrait" loading="lazy" decoding="async">
+                      </div>
+                      <h3 class="credit-name">Olamide Olorunshola</h3>
+                      <p class="credit-role">Back-end Developer</p>
+                      <div class="credit-foot"><span>VIEW LINKS</span><span class="credit-arrow" aria-hidden="true">&#8599;</span></div>
+                    </div>
+                    <div class="credit-face credit-back" aria-hidden="true">
+                      <span class="credit-sheen" aria-hidden="true"></span>
+                      <div class="credit-row"><span>PROFILE / 02</span><span>FLIP BACK</span></div>
+                      <div class="credit-mini-id">
+                        <span class="credit-mini-avatar"><img src="./Olamide.jpeg" alt=""></span>
+                        <div>
+                          <div class="credit-mini-name">Olamide Olorunshola</div>
+                          <div class="credit-mini-role">Back-end Developer</div>
+                        </div>
+                      </div>
+                      <p class="credit-bio">Builds server-side services, API reliability, and backend workflows powering Somma.</p>
+                      <div class="credit-connect">
+                        <span class="credit-connect-label">CONNECT</span>
+                        <a class="credit-link credit-link-primary" href="https://www.linkedin.com/in/olorunshola-olamide-isaiah?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">
+                          <span>LinkedIn Profile</span><span aria-hidden="true">&#8599;</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </article>
             </div>
+          </div>
 
-            <div class="acc-item">
-              <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-panel-3" id="acc-btn-3">
-                <span class="acc-num f-mono">03</span>
-                <span class="acc-title">Processing 30 to 50&nbsp;MB scanned PDFs in Docker</span>
-                <span class="acc-arrow" aria-hidden="true">+</span>
-              </button>
-              <div class="acc-body-wrap" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" aria-hidden="true" inert>
-                <div class="acc-body-inner">
-                  <div class="acc-body">
-                    High-DPI PNG rasterization stalled on heavy biology hand-outs. Switching Poppler pdftoppm to 120-DPI JPEG output with magic-byte and ZIP-bomb checks kept container memory steady.
+          <!-- #03 Kolade Ibrahim -->
+          <div class="credit-hang" style="--pin: 20px; --drop: 22px; --rest: -0.9deg;">
+            <span class="credit-pin" aria-hidden="true"></span>
+            <div class="credit-pendulum">
+              <span class="credit-string" aria-hidden="true"></span>
+              <article class="credit-card" data-credit-id="kolade">
+                <span class="credit-clip" aria-hidden="true"></span>
+                <div class="credit-tilt credit-card-interactive" role="button" tabindex="0" aria-pressed="false" aria-label="Flip badge for Kolade Ibrahim, Database and File Compression Expert">
+                  <div class="credit-inner">
+                    <div class="credit-face credit-front" aria-hidden="false">
+                      <span class="credit-sheen" aria-hidden="true"></span>
+                      <div class="credit-row"><span>FAENA &middot; SOMMA</span><span>#03</span></div>
+                      <div class="credit-portrait credit-monogram">
+                        <span class="credit-initials f-clash">KI</span>
+                        <span class="credit-tag-pill">CORE BUILDER</span>
+                      </div>
+                      <h3 class="credit-name">Kolade Ibrahim</h3>
+                      <p class="credit-role">Database &amp; File Compression Expert</p>
+                      <div class="credit-foot"><span>VIEW LINKS</span><span class="credit-arrow" aria-hidden="true">&#8599;</span></div>
+                    </div>
+                    <div class="credit-face credit-back" aria-hidden="true">
+                      <span class="credit-sheen" aria-hidden="true"></span>
+                      <div class="credit-row"><span>PROFILE / 03</span><span>FLIP BACK</span></div>
+                      <div class="credit-mini-id">
+                        <span class="credit-mini-avatar">KI</span>
+                        <div>
+                          <div class="credit-mini-name">Kolade Ibrahim</div>
+                          <div class="credit-mini-role">Database &amp; Compression</div>
+                        </div>
+                      </div>
+                      <p class="credit-bio">Optimizes database schemas, compact storage, and study file compression pipelines.</p>
+                      <div class="credit-connect">
+                        <span class="credit-connect-label">CONNECT</span>
+                        <a class="credit-link credit-link-primary" href="https://wa.me/2349035955651?s=t" target="_blank" rel="noopener noreferrer">
+                          <span>WhatsApp Contact</span><span aria-hidden="true">&#8599;</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </article>
             </div>
+          </div>
 
-            <div class="acc-item">
-              <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-panel-4" id="acc-btn-4">
-                <span class="acc-num f-mono">04</span>
-                <span class="acc-title">Closing IDOR and answer-key tampering vectors</span>
-                <span class="acc-arrow" aria-hidden="true">+</span>
-              </button>
-              <div class="acc-body-wrap" id="acc-panel-4" role="region" aria-labelledby="acc-btn-4" aria-hidden="true" inert>
-                <div class="acc-body-inner">
-                  <div class="acc-body">
-                    Every persistence query now enforces an authenticated Clerk userId owner predicate, grading reads strictly from server-saved answer keys, and both workspaces pass pnpm audit with zero vulnerabilities.
+          <!-- #04 Adeoye Emmanuel (ADept) -->
+          <div class="credit-hang" style="--pin: 8px; --drop: 16px; --rest: 1.3deg;">
+            <span class="credit-pin" aria-hidden="true"></span>
+            <div class="credit-pendulum">
+              <span class="credit-string" aria-hidden="true"></span>
+              <article class="credit-card" data-credit-id="adeoye">
+                <span class="credit-clip" aria-hidden="true"></span>
+                <div class="credit-tilt credit-card-interactive" role="button" tabindex="0" aria-pressed="false" aria-label="Flip badge for Adeoye Emmanuel, Alias ADept, Full Stack Engineer">
+                  <div class="credit-inner">
+                    <div class="credit-face credit-front" aria-hidden="false">
+                      <span class="credit-sheen" aria-hidden="true"></span>
+                      <div class="credit-row"><span>FAENA &middot; SOMMA</span><span>#04</span></div>
+                      <div class="credit-portrait">
+                        <img src="./adeoye.jpg" alt="Adeoye Emmanuel portrait" loading="lazy" decoding="async">
+                      </div>
+                      <div class="credit-name-row">
+                        <h3 class="credit-name">Adeoye Emmanuel</h3>
+                        <span class="credit-alias-badge">ADept</span>
+                      </div>
+                      <p class="credit-role">Full Stack Engineer</p>
+                      <div class="credit-foot"><span>VIEW LINKS</span><span class="credit-arrow" aria-hidden="true">&#8599;</span></div>
+                    </div>
+                    <div class="credit-face credit-back" aria-hidden="true">
+                      <span class="credit-sheen" aria-hidden="true"></span>
+                      <div class="credit-row"><span>PROFILE / 04</span><span>FLIP BACK</span></div>
+                      <div class="credit-mini-id">
+                        <span class="credit-mini-avatar"><img src="./adeoye.jpg" alt=""></span>
+                        <div>
+                          <div class="credit-mini-name">Adeoye Emmanuel (ADept)</div>
+                          <div class="credit-mini-role">Full Stack Engineer</div>
+                        </div>
+                      </div>
+                      <p class="credit-bio">Architects the full-stack platform, UI design system, AI exam engine, and security stack.</p>
+                      <div class="credit-connect">
+                        <span class="credit-connect-label">CONNECT</span>
+                        <a class="credit-link credit-link-primary" href="https://www.linkedin.com/in/adeoye-opeyemi-b9a423367" target="_blank" rel="noopener noreferrer">
+                          <span>LinkedIn Profile</span><span aria-hidden="true">&#8599;</span>
+                        </a>
+                        <a class="credit-link" href="https://wa.me/2349035955651?s=t" target="_blank" rel="noopener noreferrer">
+                          <span>WhatsApp Contact</span><span aria-hidden="true">&#8599;</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </div>
       </div>
+
+      <div class="credits-bottom-bar gsap-hidden">
+        <span>TEAM FAENA &middot; GOOD WORK HAS NAMES ON IT.</span>
+        <span>04 BUILDERS</span>
+      </div>
     </div>
   </section>
 
-  <!-- ===================================================
-       PANEL 08: LIVE BETA CALL TO ACTION & RATING
+<!-- ===================================================
+       PANEL 07: LIVE BETA CALL TO ACTION & RATING
   ==================================================== -->
-  <section class="panel" id="panel-08" data-index="7" data-nav="08 BETA &amp; QR" aria-label="Public beta and QR links">
+  <section class="panel" id="panel-07" data-index="6" data-nav="07 BETA &amp; QR" aria-label="Public beta and QR links">
     <div class="grid-lines-overlay"></div>
 
     <div class="panel-container" style="max-width: 980px;">
       <div class="gsap-hidden" style="text-align: center; margin-bottom: 24px;">
-        <span class="section-tag">08 | PUBLIC BETA &amp; FEEDBACK</span>
+        <span class="section-tag">07 | PUBLIC BETA &amp; FEEDBACK</span>
         <h2 class="section-title f-clash" style="margin-bottom: 10px;">
           Test Somma Live. Rate It Over 10.
         </h2>
@@ -2814,28 +3197,26 @@ a.hero-logo-card:active,
     <div class="nav-links-track" id="nav-links-track">
       <button class="nav-btn" type="button" data-index="0">01 HERO</button>
       <button class="nav-btn" type="button" data-index="1">02 PROBLEM</button>
-      <button class="nav-btn" type="button" data-index="2">03 FLOW</button>
-      <button class="nav-btn" type="button" data-index="3">04 FEATURES</button>
-      <button class="nav-btn" type="button" data-index="4">05 INTERFACE</button>
-      <button class="nav-btn" type="button" data-index="5">06 STACK</button>
-      <button class="nav-btn" type="button" data-index="6">07 ENGINEERING</button>
-      <button class="nav-btn" type="button" data-index="7">08 BETA &amp; QR</button>
+      <button class="nav-btn" type="button" data-index="2">03 FEATURES</button>
+      <button class="nav-btn" type="button" data-index="3">04 FLOW</button>
+      <button class="nav-btn" type="button" data-index="4">05 STACK</button>
+      <button class="nav-btn" type="button" data-index="5">06 CREDIT</button>
+      <button class="nav-btn" type="button" data-index="6">07 BETA &amp; QR</button>
       <div class="nav-links-active" id="nav-links-active" aria-hidden="true">
         <span class="nav-active-pill">01 HERO</span>
         <span class="nav-active-pill">02 PROBLEM</span>
-        <span class="nav-active-pill">03 FLOW</span>
-        <span class="nav-active-pill">04 FEATURES</span>
-        <span class="nav-active-pill">05 INTERFACE</span>
-        <span class="nav-active-pill">06 STACK</span>
-        <span class="nav-active-pill">07 ENGINEERING</span>
-        <span class="nav-active-pill">08 BETA &amp; QR</span>
+        <span class="nav-active-pill">03 FEATURES</span>
+        <span class="nav-active-pill">04 FLOW</span>
+        <span class="nav-active-pill">05 STACK</span>
+        <span class="nav-active-pill">06 CREDIT</span>
+        <span class="nav-active-pill">07 BETA &amp; QR</span>
       </div>
     </div>
   </div>
 
   <div class="nav-counter">
     <div id="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
-    <span id="section-counter-text" class="counter-readout f-clash tabular-nums" aria-live="polite"><span class="counter-slot" id="counter-slot"><span class="counter-digit">01</span></span><span class="counter-total"> / 08</span></span>
+    <span id="section-counter-text" class="counter-readout f-clash tabular-nums" aria-live="polite"><span class="counter-slot" id="counter-slot"><span class="counter-digit">01</span></span><span class="counter-total"> / 07</span></span>
   </div>
 </nav>
 
@@ -3916,6 +4297,148 @@ a.hero-logo-card:active,
     if (activeBtn) updateNavIndicator(activeBtn);
   }
 
+
+  // ── TEAM FAENA HANGING LANYARD PHYSICS & FLIP CARDS (PANEL 06) ──
+  var creditHangs = Array.prototype.slice.call(document.querySelectorAll('#panel-06 .credit-hang'));
+  var creditStates = creditHangs.map(function (hang, idx) {
+    var card = hang.querySelector('.credit-card');
+    var tilt = hang.querySelector('.credit-tilt');
+    var pend = hang.querySelector('.credit-pendulum');
+    var faces = hang.querySelectorAll('.credit-face');
+    var sheens = hang.querySelectorAll('.credit-sheen');
+    var rest = parseFloat(hang.style.getPropertyValue('--rest')) || 0;
+    return {
+      hang: hang, card: card, tilt: tilt, pend: pend, faces: faces, sheens: sheens,
+      rest: rest, th: 0, w: 0, push: 0, shift: 0,
+      rx: { v: 0, vel: 0, to: 0 }, ry: { v: 0, vel: 0, to: 0 },
+      mx: { v: 50, vel: 0, to: 50 }, my: { v: 50, vel: 0, to: 50 },
+      glow: { v: 0, vel: 0, to: 0 },
+      lx: 0, lt: 0, phase: idx * 1.4, rate: (Math.PI * 2) / (3.8 + idx * 0.45),
+      wake: 0, settle: 0, turned: false, idx: idx
+    };
+  });
+
+  function clampVal(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+  function toggleCreditCard(c) {
+    c.turned = !c.turned;
+    c.card.classList.toggle('is-flipped', c.turned);
+    c.tilt.setAttribute('aria-pressed', String(c.turned));
+    if (c.faces[0]) c.faces[0].setAttribute('aria-hidden', String(c.turned));
+    if (c.faces[1]) c.faces[1].setAttribute('aria-hidden', String(!c.turned));
+    c.w += c.turned ? 58 : -68;
+  }
+
+  creditStates.forEach(function (c) {
+    if (!c.tilt) return;
+    c.card.querySelectorAll('.credit-link').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.stopPropagation(); });
+    });
+    c.tilt.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) return;
+      toggleCreditCard(c);
+    });
+    c.tilt.addEventListener('keydown', function (e) {
+      if (e.target !== c.tilt) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCreditCard(c);
+      }
+    });
+    c.tilt.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || prefersReducedMotion || window.innerWidth <= 980) return;
+      c.lx = e.clientX;
+      c.lt = e.timeStamp;
+      c.w += 82;
+      c.hang.style.zIndex = '4';
+    });
+    c.tilt.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' || prefersReducedMotion || window.innerWidth <= 980) return;
+      var r = c.tilt.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var fx = clampVal((e.clientX - r.left) / r.width, 0, 1);
+      var fy = clampVal((e.clientY - r.top) / r.height, 0, 1);
+      c.rx.to = (0.5 - fy) * 14;
+      c.ry.to = (fx - 0.5) * 14;
+      c.mx.to = fx * 100;
+      c.my.to = fy * 100;
+      c.glow.to = 0.85;
+      c.shift = (fx - 0.5) * 2.0;
+      var dt = (e.timeStamp - c.lt) / 1000;
+      if (dt > 0.004 && dt < 0.12) {
+        var vx = (e.clientX - c.lx) / dt;
+        var lever = clampVal((fy - 0.12) / 0.55, 0, 1.2);
+        c.push = clampVal(2.6 * vx * lever, -900, 900);
+      }
+      c.lx = e.clientX;
+      c.lt = e.timeStamp;
+    });
+    c.tilt.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      c.rx.to = 0; c.ry.to = 0; c.mx.to = 50; c.my.to = 50; c.glow.to = 0; c.shift = 0;
+      setTimeout(function () { c.hang.style.zIndex = ''; }, 600);
+    });
+  });
+
+  var creditsActive = false;
+  var creditsArrived = false;
+  var creditsRaf = 0;
+  var creditsLast = 0;
+
+  function stepCredits(now) {
+    creditsRaf = 0;
+    if (!creditsActive || prefersReducedMotion || window.innerWidth <= 980) return;
+    var dt = creditsLast ? Math.min(0.032, (now - creditsLast) / 1000) : 1 / 60;
+    creditsLast = now;
+    var t = now / 1000;
+    for (var i = 0; i < creditStates.length; i++) {
+      var c = creditStates[i];
+      if (now < c.wake) continue;
+      var target = c.shift + 0.28 * Math.sin(t * c.rate + c.phase);
+      var damp = now < c.settle ? 4.5 : 11;
+      c.w += (-290 * (c.th - target) - damp * c.w + c.push) * dt;
+      c.th += c.w * dt;
+      c.push *= Math.exp(-dt / 0.045);
+      var springs = [c.rx, c.ry, c.mx, c.my, c.glow];
+      for (var j = 0; j < springs.length; j++) {
+        var s = springs[j];
+        s.vel += (-360 * (s.v - s.to) - 18 * s.vel) * dt;
+        s.v += s.vel * dt;
+      }
+      if (c.pend) c.pend.style.transform = 'rotate(' + (c.rest + c.th).toFixed(2) + 'deg)';
+      if (c.tilt) c.tilt.style.transform = 'rotateX(' + c.rx.v.toFixed(2) + 'deg) rotateY(' + c.ry.v.toFixed(2) + 'deg)';
+      var glowVal = Math.max(0, c.glow.v).toFixed(3);
+      for (var k = 0; k < c.sheens.length; k++) {
+        c.sheens[k].style.setProperty('--glow', glowVal);
+        c.sheens[k].style.setProperty('--mx', c.mx.v.toFixed(1) + '%');
+        c.sheens[k].style.setProperty('--my', c.my.v.toFixed(1) + '%');
+      }
+    }
+    creditsRaf = requestAnimationFrame(stepCredits);
+  }
+
+  function setCreditsActive(active, kick) {
+    creditsActive = Boolean(active);
+    if (creditsActive && !prefersReducedMotion && window.innerWidth > 980) {
+      if ((kick || !creditsArrived) && !creditsArrived) {
+        creditsArrived = true;
+        var now = performance.now();
+        creditStates.forEach(function (c) {
+          c.wake = now + c.idx * 75;
+          c.settle = c.wake + 1000;
+          c.w = -62;
+        });
+      }
+      if (!creditsRaf) {
+        creditsLast = 0;
+        creditsRaf = requestAnimationFrame(stepCredits);
+      }
+    } else if (!creditsActive && creditsRaf) {
+      cancelAnimationFrame(creditsRaf);
+      creditsRaf = 0;
+    }
+  }
+
   function buildPanelTimeline(panel, dir) {
     if (!panel || !hasGsap || prefersReducedMotion) return null;
     var id = panel.id;
@@ -3943,6 +4466,18 @@ a.hero-logo-card:active,
         }, '-=0.3');
       }
     } else if (id === 'panel-03') {
+      var featCards = panel.querySelectorAll('.feature-card');
+      if (featCards.length) {
+        tl.from(featCards, {
+          autoAlpha: 0,
+          x: 12 * travelDir,
+          y: 12,
+          stagger: { amount: 0.26, from: travelDir > 0 ? 'start' : 'end' },
+          duration: 0.44,
+          clearProps: 'transform,opacity,visibility'
+        }, '-=0.3');
+      }
+    } else if (id === 'panel-04') {
       var pie = panel.querySelector('.pie-progress');
       var bars = panel.querySelectorAll('.kb-bar');
       var cols = panel.querySelectorAll('.kanban-col');
@@ -3962,28 +4497,7 @@ a.hero-logo-card:active,
           clearProps: 'transform,opacity,visibility'
         }, '-=0.34');
       }
-    } else if (id === 'panel-04') {
-      var featCards = panel.querySelectorAll('.feature-card');
-      if (featCards.length) {
-        tl.from(featCards, {
-          autoAlpha: 0,
-          x: 12 * travelDir,
-          y: 12,
-          stagger: { amount: 0.26, from: travelDir > 0 ? 'start' : 'end' },
-          duration: 0.44,
-          clearProps: 'transform,opacity,visibility'
-        }, '-=0.3');
-      }
     } else if (id === 'panel-05') {
-      var win = panel.querySelector('.preview-window');
-      var demoCards = panel.querySelectorAll('.preview-pane.is-active .result-demo-card');
-      if (win) {
-        tl.from(win, { autoAlpha: 0, x: 14 * travelDir, scale: 0.985, duration: 0.46, clearProps: 'transform,opacity,visibility' }, '-=0.28');
-      }
-      if (demoCards.length) {
-        tl.from(demoCards, { autoAlpha: 0, y: 10, stagger: 0.07, duration: 0.4, clearProps: 'transform,opacity,visibility' }, '-=0.26');
-      }
-    } else if (id === 'panel-06') {
       var radials = panel.querySelectorAll('.radial-card');
       var stackLayers = panel.querySelectorAll('.stack-layer');
       if (radials.length) {
@@ -3998,19 +4512,18 @@ a.hero-logo-card:active,
           clearProps: 'transform,opacity,visibility'
         }, '-=0.3');
       }
-    } else if (id === 'panel-07') {
-      var accItems = panel.querySelectorAll('.acc-item');
-      if (accItems.length) {
-        tl.from(accItems, {
+    } else if (id === 'panel-06') {
+      var creditHangs = panel.querySelectorAll('.credit-hang');
+      if (creditHangs.length) {
+        tl.from(creditHangs, {
           autoAlpha: 0,
-          x: 12 * travelDir,
-          y: 10,
-          stagger: 0.055,
-          duration: 0.42,
+          y: 14,
+          stagger: 0.07,
+          duration: 0.46,
           clearProps: 'transform,opacity,visibility'
-        }, '-=0.3');
+        }, '-=0.28');
       }
-    } else if (id === 'panel-08') {
+    } else if (id === 'panel-07') {
       var statCards = panel.querySelectorAll('.grid-4col .eleya-card');
       var qrCards = panel.querySelectorAll('.qr-block');
       if (statCards.length) {
@@ -4063,8 +4576,8 @@ a.hero-logo-card:active,
       });
     }
 
-    if (panel.id === 'panel-05') syncPreviewTabIndicator();
-    if (panel.id === 'panel-06') syncStackSortIndicator();
+    if (panel.id === 'panel-05') syncStackSortIndicator();
+    if (panel.id === 'panel-06') setCreditsActive(true, true);
   }
 
   function applyTrackPosition(isScrubbing) {
@@ -4113,7 +4626,7 @@ a.hero-logo-card:active,
       setActivePanelUI(nearest);
     }
 
-    var onStackPanel = nearest === 5;
+    var onStackPanel = nearest === 4;
     if (onStackPanel && !lastRadialState) {
       lastRadialState = true;
       animateRadialProgress(document.getElementById('arch-radials'));
@@ -4122,10 +4635,12 @@ a.hero-logo-card:active,
       lastRadialState = false;
     }
 
-    var onBetaPanel = nearest === 7;
+    setCreditsActive(nearest === 5, false);
+
+    var onBetaPanel = nearest === 6;
     if (onBetaPanel && !lastStatsState) {
       lastStatsState = true;
-      animateCountUps(document.getElementById('panel-08'));
+      animateCountUps(document.getElementById('panel-07'));
     } else if (!onBetaPanel) {
       lastStatsState = false;
     }
@@ -4205,14 +4720,15 @@ a.hero-logo-card:active,
       navTargetIndex = null;
     }
 
-    if (activePanel && activePanel.id === 'panel-06') {
+    if (activePanel && activePanel.id === 'panel-05') {
       lastRadialState = true;
       animateRadialProgress(document.getElementById('arch-radials'));
       syncStackSortIndicator();
     } else {
       lastRadialState = false;
     }
-    if (activePanel && activePanel.id === 'panel-08') {
+    setCreditsActive(Boolean(activePanel && activePanel.id === 'panel-06'), true);
+    if (activePanel && activePanel.id === 'panel-07') {
       lastStatsState = true;
       animateCountUps(activePanel);
     } else {
@@ -4436,7 +4952,7 @@ a.hero-logo-card:active,
 
   if (trackWrap) {
     trackWrap.addEventListener('mousedown', function (e) {
-      if (e.target.closest('button, a, video, .qr-clickable, .qr-modal-overlay, .acc-trigger, .preview-tab-btn, .kanban-card, .kanban-board, .feature-trigger, .stack-sort-btn, .undo-toast')) return;
+      if (e.target.closest('button, a, video, .qr-clickable, .qr-modal-overlay, .acc-trigger, .preview-tab-btn, .kanban-card, .kanban-board, .feature-trigger, .stack-sort-btn, .undo-toast, .credit-card-interactive, .credit-link')) return;
       cancelWheelSmoothing();
       navTargetIndex = null;
       if (snapTween) {
