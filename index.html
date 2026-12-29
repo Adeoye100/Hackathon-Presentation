@@ -915,6 +915,115 @@ a.hero-logo-card:active,
   padding: 18px;
   object-fit: contain;
 }
+.qr-modal-img.is-proof {
+  width: min(860px, 86vw);
+  height: auto;
+  max-width: 86vw;
+  max-height: 74vh;
+  background: #141414 !important;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  object-fit: contain;
+}
+
+/* BETA PROOF SHOWCASE */
+.beta-showcase-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+.beta-proof-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated);
+  padding: 14px 16px;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-fluid),
+              background-color var(--dur-fast) var(--ease-fluid),
+              transform var(--dur-fast) var(--ease-out),
+              scale var(--dur-press) var(--ease-out);
+}
+.beta-proof-card:active {
+  scale: 0.985;
+}
+@media (hover: hover) and (pointer: fine) {
+  .beta-proof-card:hover {
+    border-color: var(--border-bright);
+    background: var(--surface-hover);
+    transform: translate3d(0, -2px, 0);
+  }
+  .beta-proof-card:hover .beta-proof-img {
+    transform: scale(1.02);
+  }
+  .beta-proof-card:hover .qr-enlarge-notation {
+    color: var(--text-primary);
+    transform: translate3d(2px, 0, 0);
+  }
+}
+.beta-proof-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.beta-proof-badge {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--border-bright);
+  color: var(--text-primary);
+  background: var(--surface-deep);
+  font-weight: 600;
+}
+.beta-proof-frame {
+  position: relative;
+  width: 100%;
+  height: 196px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background: #141414;
+}
+.beta-proof-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 360ms var(--ease-out);
+}
+.beta-proof-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.beta-proof-caption {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin: 0;
+}
+.beta-qr-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+@media (max-width: 860px) {
+  .beta-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .beta-proof-frame {
+    height: 180px;
+  }
+}
 .qr-modal-caption {
   font-size: 13px;
   letter-spacing: 0.15em;
@@ -3121,56 +3230,83 @@ a.hero-logo-card:active,
   <section class="panel" id="panel-07" data-index="6" data-nav="07 BETA &amp; QR" aria-label="Public beta and QR links">
     <div class="grid-lines-overlay"></div>
 
-    <div class="panel-container" style="max-width: 980px;">
-      <div class="gsap-hidden" style="text-align: center; margin-bottom: 24px;">
-        <span class="section-tag">07 | PUBLIC BETA &amp; FEEDBACK</span>
-        <h2 class="section-title f-clash" style="margin-bottom: 10px;">
-          Test Somma Live. Rate It Over 10.
+    <div class="panel-container" style="max-width: 1080px;">
+      <div class="gsap-hidden" style="text-align: center; margin-bottom: 18px;">
+        <span class="section-tag">07 | PUBLIC BETA &amp; LIVE PROOF</span>
+        <h2 class="section-title f-clash" style="margin-bottom: 8px;">
+          Tested by 30+ Users. Rate It Over 10.
         </h2>
-        <p class="section-desc" style="margin: 0 auto; max-width: 620px;">
-          Upload one of your own course PDFs, run a quick practice exam, and send an honest <b>?/10</b> rating plus what felt rough so the next iteration gets sharper.
+        <p class="section-desc" style="margin: 0 auto; max-width: 660px;">
+          Validated by <b>30+ real users</b> across both Development and Production environments. Upload your course PDF, run a practice exam, and send an honest <b>?/10</b> rating.
         </p>
       </div>
 
-      <div class="grid-4col gsap-hidden" style="margin-bottom: 22px; text-align: center;">
-        <div class="eleya-card spotlight-host" style="padding: 16px 12px;">
-          <div class="f-clash tabular-nums" data-count-to="13" data-prefix="~" style="font-size: 26px;">~13</div>
-          <div style="font-size: 10px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px;">Months Built</div>
+      <div class="grid-4col gsap-hidden" style="margin-bottom: 16px; text-align: center;">
+        <div class="eleya-card spotlight-host" style="padding: 12px 10px;">
+          <div class="f-clash tabular-nums" data-count-to="30" data-suffix="+" style="font-size: 24px;">30+</div>
+          <div style="font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 3px;">Tested Users (Dev &amp; Prod)</div>
         </div>
-        <div class="eleya-card spotlight-host" style="padding: 16px 12px;">
-          <div class="f-clash tabular-nums" data-count-to="50" data-suffix="&nbsp;MB" style="font-size: 26px;">50&nbsp;MB</div>
-          <div style="font-size: 10px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px;">Max Upload</div>
+        <div class="eleya-card spotlight-host" style="padding: 12px 10px;">
+          <div class="f-clash tabular-nums" data-count-to="13" data-prefix="~" style="font-size: 24px;">~13</div>
+          <div style="font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 3px;">Months Built</div>
         </div>
-        <div class="eleya-card spotlight-host" style="padding: 16px 12px;">
-          <div class="f-clash tabular-nums" data-count-to="6" data-pad="2" style="font-size: 26px;">06</div>
-          <div style="font-size: 10px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px;">Core Modules</div>
+        <div class="eleya-card spotlight-host" style="padding: 12px 10px;">
+          <div class="f-clash tabular-nums" data-count-to="50" data-suffix="&nbsp;MB" style="font-size: 24px;">50&nbsp;MB</div>
+          <div style="font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 3px;">Max Upload</div>
         </div>
-        <div class="eleya-card spotlight-host" style="padding: 16px 12px;">
-          <div class="f-clash tabular-nums" style="font-size: 26px;">?/10</div>
-          <div style="font-size: 10px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px;">Your Score</div>
+        <div class="eleya-card spotlight-host" style="padding: 12px 10px;">
+          <div class="f-clash tabular-nums" style="font-size: 24px;">?/10</div>
+          <div style="font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; margin-top: 3px;">Your Score</div>
         </div>
       </div>
 
-      <div class="grid-2col gsap-hidden" style="gap: 16px; margin-bottom: 22px;">
-        <div class="qr-block qr-clickable spotlight-host" data-qr-src="qr-somma-live.svg" data-qr-title="Try Somma Study Partner (Live Beta)" data-qr-url="https://soma-study-partner.vercel.app" role="button" tabindex="0" title="Click to enlarge Live App QR code">
-          <div class="qr-box">
-            <img src="qr-somma-live.svg" alt="Somma Live App QR Code" width="96" height="96" loading="lazy" decoding="async">
+      <div class="beta-showcase-grid gsap-hidden">
+        <div
+          class="beta-proof-card qr-clickable spotlight-host"
+          data-qr-src="TestedUser.png"
+          data-qr-title="Verified Activity Log | 30+ Users Tested Across Development &amp; Production"
+          data-qr-url="https://soma-study-partner.vercel.app"
+          data-qr-mode="proof"
+          role="button"
+          tabindex="0"
+          title="Click to enlarge verified user testing screenshot"
+        >
+          <div class="beta-proof-head">
+            <span class="qr-label">LIVE TRACTION · DEV &amp; PRODUCTION</span>
+            <span class="beta-proof-badge">30+ TESTED USERS</span>
           </div>
-          <div class="qr-meta">
-            <span class="qr-label">01 · LAUNCH WEB APPLICATION</span>
-            <span class="qr-url">https://soma-study-partner.vercel.app</span>
-            <span class="qr-enlarge-notation">[CLICK TO ENLARGE QR]</span>
+          <div class="beta-proof-frame">
+            <img class="beta-proof-img" src="./TestedUser.png" alt="Verified Somma user roster showing 30+ tested accounts across development and production" loading="eager" decoding="sync">
+          </div>
+          <div class="beta-proof-foot">
+            <p class="beta-proof-caption">
+              Real student onboarding verified across both <b>Development</b> and <b>Production</b> deployments (emails redacted for privacy).
+            </p>
+            <span class="qr-enlarge-notation" style="margin-top: 0; white-space: nowrap;">[ENLARGE]</span>
           </div>
         </div>
 
-        <div class="qr-block qr-clickable spotlight-host" data-qr-src="qr-somma-feedback.svg" data-qr-title="Send ?/10 Beta Rating on WhatsApp" data-qr-url="https://wa.me/qr/BIT3B3HUNBLKD1" role="button" tabindex="0" title="Click to enlarge WhatsApp Feedback QR code">
-          <div class="qr-box">
-            <img src="qr-somma-feedback.svg" alt="WhatsApp Feedback QR Code" width="96" height="96" loading="lazy" decoding="async">
+        <div class="beta-qr-stack">
+          <div class="qr-block qr-clickable spotlight-host" data-qr-src="qr-somma-live.svg" data-qr-title="Try Somma Study Partner (Live Beta)" data-qr-url="https://soma-study-partner.vercel.app" role="button" tabindex="0" title="Click to enlarge Live App QR code">
+            <div class="qr-box">
+              <img src="qr-somma-live.svg" alt="Somma Live App QR Code" width="96" height="96" loading="lazy" decoding="async">
+            </div>
+            <div class="qr-meta">
+              <span class="qr-label">01 · LAUNCH WEB APPLICATION</span>
+              <span class="qr-url">https://soma-study-partner.vercel.app</span>
+              <span class="qr-enlarge-notation">[CLICK TO ENLARGE QR]</span>
+            </div>
           </div>
-          <div class="qr-meta">
-            <span class="qr-label">02 · SEND ?/10 RATING &amp; FEEDBACK</span>
-            <span class="qr-url">https://wa.me/qr/BIT3B3HUNBLKD1</span>
-            <span class="qr-enlarge-notation">[CLICK TO ENLARGE QR]</span>
+
+          <div class="qr-block qr-clickable spotlight-host" data-qr-src="qr-somma-feedback.svg" data-qr-title="Send ?/10 Beta Rating on WhatsApp" data-qr-url="https://wa.me/qr/BIT3B3HUNBLKD1" role="button" tabindex="0" title="Click to enlarge WhatsApp Feedback QR code">
+            <div class="qr-box">
+              <img src="qr-somma-feedback.svg" alt="WhatsApp Feedback QR Code" width="96" height="96" loading="lazy" decoding="async">
+            </div>
+            <div class="qr-meta">
+              <span class="qr-label">02 · SEND ?/10 RATING &amp; FEEDBACK</span>
+              <span class="qr-url">https://wa.me/qr/BIT3B3HUNBLKD1</span>
+              <span class="qr-enlarge-notation">[CLICK TO ENLARGE QR]</span>
+            </div>
           </div>
         </div>
       </div>
@@ -3522,11 +3658,12 @@ a.hero-logo-card:active,
         return;
       }
 
-      var startTime = performance.now();
+      var startTime = null;
       var duration = 640;
 
       function tick(now) {
-        var t = Math.min(1, (now - startTime) / duration);
+        if (startTime === null) startTime = now;
+        var t = Math.max(0, Math.min(1, (now - startTime) / duration));
         var eased = 1 - Math.pow(1 - t, 3);
         el.innerHTML = formatValue(target * eased);
         if (t < 1) {
@@ -4125,14 +4262,23 @@ a.hero-logo-card:active,
     });
   }
 
-  function openQrModal(src, title, url) {
+  function openQrModal(src, title, url, mode) {
     if (!qrModal) return;
     qrReturnFocus = document.activeElement;
-    if (qrModalImg && src) qrModalImg.src = src;
+    if (qrModalImg && src) {
+      qrModalImg.src = src;
+      qrModalImg.alt = title || 'Enlarged Preview';
+      qrModalImg.classList.toggle('is-proof', mode === 'proof');
+    }
     if (qrModalTitle && title) qrModalTitle.textContent = title;
-    if (qrModalUrl && url) {
-      qrModalUrl.textContent = url;
-      qrModalUrl.href = url;
+    if (qrModalUrl) {
+      if (url) {
+        qrModalUrl.textContent = url;
+        qrModalUrl.href = url;
+        qrModalUrl.style.display = '';
+      } else {
+        qrModalUrl.style.display = 'none';
+      }
     }
     setBackgroundInert(true);
     qrModal.setAttribute('aria-hidden', 'false');
@@ -4161,7 +4307,8 @@ a.hero-logo-card:active,
       openQrModal(
         block.getAttribute('data-qr-src'),
         block.getAttribute('data-qr-title'),
-        block.getAttribute('data-qr-url')
+        block.getAttribute('data-qr-url'),
+        block.getAttribute('data-qr-mode')
       );
     }
     block.addEventListener('click', triggerQr);
